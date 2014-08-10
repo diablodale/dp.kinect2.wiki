@@ -17,20 +17,19 @@ Strongly recommended sources of additional leaning and documentation include
 10. I hope you have fun! I look forward to your feedback. :-)
 
 ###Major Features#
-* Image and depth sensor output in several formats
+* Image, depth, and IR sensor output in several formats
 * User/player identification, location, and occlusion
 * Skeleton joint tracking with orientations
+* Pointclouds
 * Data available in native Max route format or OSC
-* Near mode, seated mode, IR emitter, and color camera control supported on Kinect for Windows sensors
 * Data filtering, smoothing, rotation to gravity, synchronization
-* Accelerometer readings and tilt motor control
+* Accelerometer readings
 * Two levels of error messages to aid in debugging
-* Output is compatible with the output of jit.openni to aid in migration
+* Output is compatible with the output of dp.kinect and jit.openni to aid in migration
 
 ###Major Features Net Yet Implemented in Beta#
 * Face tracking
 * Speech recognition and sound position location
-* Multiple Kinects supported simultaneously
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
@@ -45,9 +44,12 @@ The output of the external is very compatible with dp.kinect and benefits from t
 depthmap, IR, playermap, pointcloud = 512x424  
 colormap = 1920x1080
 * There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2
+* Near mode and seated mode are no longer needed by the Kinect v2 sensor. It works in all scenarios.
+* IR emitter control is not yet implemented
 * Some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented
 * All frames are synced via the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
+* Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
