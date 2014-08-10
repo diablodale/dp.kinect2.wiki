@@ -52,3 +52,6 @@ colormap = 1920x1080
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
+
+###Reference Documentation#
+dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#messages-supported).
