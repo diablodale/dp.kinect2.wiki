@@ -1,4 +1,4 @@
-dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup, and reference guide.
+dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup guide, and reference documentation.
 
 Strongly recommended sources of additional leaning and documentation include
 * Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
@@ -32,8 +32,6 @@ Strongly recommended sources of additional leaning and documentation include
 * Speech recognition and sound position location
 * Multiple Kinects supported simultaneously
 
-
-
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
@@ -54,4 +52,4 @@ colormap = 1920x1080
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
 ###Reference Documentation#
-dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#messages-supported).
+dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation).
