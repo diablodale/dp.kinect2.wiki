@@ -1,0 +1,54 @@
+dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup, and reference guide.
+
+Strongly recommended sources of additional leaning and documentation include
+* Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
+* Microsoft [Kinect 2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularily updated. This and the [v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
+* The demo patch included with dp.kinect2. This demo patch demonstrates simple and quick usage of dp.kinect2. You can also find advanced usage in the subpatch.
+
+###Setup Guide#
+1. Install Windows 8 or newer for 64-bit. This is one of the [Microsoft requirements](http://msdn.microsoft.com/en-us/library/dn791991.aspx).
+2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
+3. Install [Kinect for Windows SDK 2.0 Public Preview or newer](http://www.microsoft.com/en-us/download/details.aspx?id=43661).
+4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
+5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
+6. Place all files from this ZIP archive into a common directory.
+7. Open the dp.kinect2 patch from the ZIP archive.
+8. When you were [granted access](http://hidale.com/shop/dp-kinect2/) to the limited beta, you received two emails; one with your registration name and the other with your registration key. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
+10. I hope you have fun! :-)
+
+###Major Features#
+* Image and depth sensor output in several formats
+* User/player identification, location, and occlusion
+* Skeleton joint tracking with orientations
+* Data available in native Max route format or OSC
+* Near mode, seated mode, IR emitter, and color camera control supported on Kinect for Windows sensors
+* Data filtering, smoothing, rotation to gravity, synchronization
+* Accelerometer readings and tilt motor control
+* Two levels of error messages to aid in debugging
+* Output is compatible with the output of jit.openni to aid in migration
+
+###Major Features Net Yet Implemented in Beta#
+* Face tracking
+* Speech recognition and sound position location
+* Multiple Kinects supported simultaneously
+
+
+
+###Terms of Use, Licensing, Conditions, and Warranty#
+dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+
+###Recent Changes#
+v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
+
+###Compatibility with dp.kinect##
+The output of the external is very compatible with dp.kinect and benefits from the new v2 sensor's higher resolution. Still, there are some known differences:
+* The following features are not yet implemented in dp.kinect2: audio, speech, and face tracking. You will see error messages in Max if you try to use them (which the subpatcher in the demo patch tries to do).
+* The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original sizes of dp.kinect, you can resize the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
+depthmap, IR, playermap, pointcloud = 512x424  
+colormap = 1920x1080
+* There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2
+* Some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented
+* All frames are synced via the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
+* Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
+* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
+* If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
