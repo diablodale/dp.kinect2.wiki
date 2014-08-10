@@ -37,19 +37,21 @@ dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidal
 ###Recent Changes#
 v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
-###Compatibility with dp.kinect##
-The output of the external is very compatible with dp.kinect and benefits from the new v2 sensor's higher resolution. Still, there are some known differences:
-* The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original matrix sizes of dp.kinect, you can resize the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
-depthmap, IR, playermap, pointcloud = 512x424  
-colormap = 1920x1080
-* There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2. This may change if enough customers ask for other formats.
-* Near mode and seated mode are no longer needed by the Kinect v2 sensor. It works in all scenarios.
+###Known Issues or Limitations#
 * IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
+
+###Compatibility with dp.kinect##
+The output of the external is very compatible with dp.kinect and benefits from the new v2 sensor's higher resolution. Still, there are some known differences:
+* The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original matrix sizes of dp.kinect, you can resize the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
+depthmap, IR, playermap, pointcloud = 512x424  
+colormap = 1920x1080
+* There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2. This may change if enough customers ask for other formats.
+* Near mode and seated mode are no longer needed by the Kinect v2 sensor. It works in all scenarios. Setting these attributes will be ignored.
 
 ###Reference Documentation#
 dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation).
