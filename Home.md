@@ -38,7 +38,7 @@ dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidal
 v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
 ###Known Issues or Limitations#
-* IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
+* Face tracking, speech recognition, sound position location, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
