@@ -2,7 +2,7 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 
 Strongly recommended sources of additional leaning and documentation include
 * Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
-* Microsoft [Kinect 2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularily updated. This and the [v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
+* Microsoft [Kinect v2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularily updated. This and the [Kinect v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect2. This demo patch demonstrates simple and quick usage of dp.kinect2. You can also find advanced usage in the subpatch.
 
 ###Setup Guide#
