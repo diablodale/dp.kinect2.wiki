@@ -32,7 +32,7 @@ Strongly recommended sources of additional leaning and documentation include
 * Speech recognition and sound position location
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
-dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
 v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
