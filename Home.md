@@ -29,7 +29,8 @@ Strongly recommended sources of additional learning and documentation include
 
 ###Major Features Net Yet Implemented in Beta#
 * Face tracking
-* Speech recognition and sound position location
+* Speech recognition
+* Sound position/location
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
