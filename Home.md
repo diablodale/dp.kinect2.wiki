@@ -14,7 +14,7 @@ Strongly recommended sources of additional learning and documentation include
 6. Place all files from this ZIP archive into a common directory.
 7. Open the dp.kinect2 patch from the ZIP archive.
 8. When you were [granted access](http://hidale.com/shop/dp-kinect2/) to the limited beta, you received two emails; one with your registration name and the other with your registration key. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
-10. I hope you have fun! I look forward to your feedback. :-)
+10. I hope you have fun! I look forward to your [feedback](https://github.com/diablodale/dp.kinect2/issues). :-)
 
 ###Major Features#
 * Image, depth, and IR sensor output in several formats
