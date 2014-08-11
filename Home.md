@@ -36,7 +36,7 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
-v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
+v0.25.1   YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
 ###Known Issues or Limitations#
 * Face tracking, speech recognition, sound position location, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
