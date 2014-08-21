@@ -12,9 +12,13 @@ Strongly recommended sources of additional learning and documentation include
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
-7. Open the dp.kinect2 patch from the ZIP archive.
-8. When you were [granted access](http://hidale.com/shop/dp-kinect2/) to the limited beta, you received two emails; one with your registration name and the other with your registration key. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
-10. I hope you have fun! I look forward to your [feedback](https://github.com/diablodale/dp.kinect2/issues). :-)
+7. Next, you must register dp.kinect2.
+
+###Register dp.kinect2#
+1. Open the dp.kinect2 patch from the ZIP archive.
+2. When you were [granted access](http://hidale.com/shop/dp-kinect2/) to the limited beta, you received two emails; one with your unique registration name and another with your registration key. You need both of these.
+3. Register dp.kinect2 by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
+![3 Steps to Register](https://hidale.com/wp-content/uploads/2014/08/how_register.png)
 
 ###Major Features#
 * Image, depth, and IR sensor output in several formats
