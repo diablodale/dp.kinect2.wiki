@@ -8,7 +8,7 @@ Strongly recommended sources of additional learning and documentation include
 ###Setup Guide#
 1. Install Windows 8 or newer for 64-bit. This is one of the [Microsoft requirements](http://msdn.microsoft.com/en-us/library/dn791991.aspx).
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
-3. Install [Kinect for Windows SDK 2.0 Public Preview or newer](http://www.microsoft.com/en-us/download/details.aspx?id=43661).
+3. Install [Kinect for Windows SDK 2.0 Public Preview 1408 or newer](http://www.microsoft.com/en-us/download/details.aspx?id=43661).
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
