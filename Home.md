@@ -47,6 +47,7 @@ v0.25.1: YUV alignment, added both 64 and 32-bit Max support, require AVX ready 
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
+* IR data in intense IR regions does not linearly increase in public preview releases 1407 and 1408. Instead, it over saturates and the data is incorrect. A bug has been logged with Microsoft. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
