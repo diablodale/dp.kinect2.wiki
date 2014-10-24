@@ -8,7 +8,7 @@ Strongly recommended sources of additional learning and documentation include
 ###Setup Guide#
 1. Install Windows 8 or newer for 64-bit. This is one of the [Microsoft requirements](http://msdn.microsoft.com/en-us/library/dn791991.aspx).
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
-3. Install [Kinect for Windows SDK 2.0 Public Preview 1408 or newer](http://www.microsoft.com/en-us/download/details.aspx?id=43661).
+3. Install [Kinect for Windows SDK 2.0 or newer](http://www.microsoft.com/en-us/download/details.aspx?id=44561).
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
@@ -40,14 +40,15 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v0.26: removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK
 v0.25.1: YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
 ###Known Issues, Limitations, Report Problems#
 * Face tracking, speech recognition, sound position location, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
-* All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft bugs/limitations. Please remember that Microsoft is still working to improve this.
+* All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft limitations.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
-* IR data has been degraded by Microsoft. Intense IR regions do not linearly increase in releases 1407 and higher. Instead, it over saturates and the data is incorrect. A bug has been [logged with Microsoft](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and they acknowledge the issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround and the responsibility is on Microsoft to fix this.
+* IR data has been intentionally degraded by Microsoft. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been [logged with Microsoft](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and they acknowledge the issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround and the responsibility is on Microsoft to fix this.
 * The Kinect v2 drivers do not report the absence of a Kinect. This is a [known Microsoft bug](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview). Therefore, you can "open" a Kinect even when one isn't plugged in. You will get the last known data (which could be zeros). If you set @unique=1, then no data will be output.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
