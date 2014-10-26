@@ -58,9 +58,10 @@ The output of the external is very compatible with dp.kinect and benefits from t
 * The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original matrix sizes of dp.kinect, you can resize the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
 depthmap, IR, playermap, pointcloud = 512x424  
 colormap = 1920x1080
-* When the IR (infrared) output is set to the long type with @irtype=1, these values will range from 0&rarr;65535. This is different than the 0&rarr;1023 range of dp.kinect. This wider range is due to the increased precision and fidelity of the Kinect v2 sensor. If you must have the original 0&rarr;1023 range, you can use jit.op, jit.expr, or other matrix operators to scale the values in the matrix output.
+* When the IR (infrared) output is set to the long type with @irtype=1, these values will range from 0&rarr;65535. This is different than the 0&rarr;1023 range of dp.kinect. This wider range is due to the increased precision and fidelity of the Kinect v2 sensor. If you must have the original 0&rarr;1023 range, you can use jit.op, jit.expr, or other matrix operators to scale the values in the matrix output. Please note the IR data bug (described above) that Microsoft has not fixed.
 * There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2. This may change if enough customers ask for other formats.
 * Near mode and seated mode are no longer needed by the Kinect v2 sensor. It works in all scenarios. Setting these attributes will be ignored.
+* The @soundinfo attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
 
 ###Reference Documentation#
 dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation).
