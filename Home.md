@@ -44,8 +44,8 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
-v0.27: added sound position/location, basic face tracking and face properties, and depth camera intrinsics
-v0.26: removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK
+v0.27: added sound position/location, basic face tracking and face properties, and depth camera intrinsics  
+v0.26: removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK  
 v0.25.1: YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
 ###Known Issues, Limitations, Report Problems#
