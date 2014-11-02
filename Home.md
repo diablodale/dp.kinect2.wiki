@@ -12,7 +12,10 @@ Strongly recommended sources of additional learning and documentation include
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
-7. Next, you must register dp.kinect2.
+7. To use (optional) face tracking...  
+Download the [face modeling ZIP file](http://hidale.com/shop/dp-kinect2/#download). Open the ZIP archive.  
+Place all files from this ZIP archive into the same directory as dp.kinect2.
+8. Next, you must register dp.kinect2.
 
 ###Register dp.kinect2#
 1. Open the dp.kinect2 patch from the ZIP archive.
@@ -28,28 +31,30 @@ Strongly recommended sources of additional learning and documentation include
 * Data available in native Max route format or OSC
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings
+* Sound position/location
+* Basic face tracking including face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of dp.kinect and jit.openni to aid in migration
 
 ###Major Features Net Yet Implemented in Beta#
-* Face tracking
+* Detailed face tracking
 * Speech recognition
-* Sound position/location
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v0.27: added sound position/location, basic face tracking and face properties, and depth camera intrinsics
 v0.26: removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK
 v0.25.1: YUV alignment, added both 64 and 32-bit Max support, require AVX ready CPU
 
 ###Known Issues, Limitations, Report Problems#
-* Face tracking, speech recognition, sound position location, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
+* Detailed face tracking, speech recognition, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft limitations.
 * Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
-* IR data has been intentionally degraded by Microsoft. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been [logged with Microsoft](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and they acknowledge the issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround and the responsibility is on Microsoft to fix this.
-* The Kinect v2 drivers do not report the absence of a Kinect. This is a [known Microsoft bug](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview). Therefore, you can "open" a Kinect even when one isn't plugged in. You will get the last known data (which could be zeros). If you set @unique=1, then no data will be output.
+* IR data has been intentionally degraded by Microsoft. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been logged with Microsoft in [private forum](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/64aad451-2339-49bf-8c18-fe31b63da97f/ir-data-degraded-only-12-values-in-possible-range-being-utilized-leading-to-poor-image?forum=kinectv2sdk). They have acknowledged this is their issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround.
+* The Kinect v2 drivers do not dependably report the absence of a Kinect. This is a known Microsoft issue reported in the [private forum](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/9bd79fb6-39de-44d0-8cb9-166d513fe2bc/ikinectsensor-getisavailable-method-fails?forum=kinectv2sdk). Therefore, you can "open" a Kinect even when one isn't plugged in. You will get the last known data (which could be zeros). If you set @unique=1, then no data will be output.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
