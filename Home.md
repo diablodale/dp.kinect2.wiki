@@ -2,7 +2,7 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 
 Strongly recommended sources of additional learning and documentation include
 * Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
-* Microsoft [Kinect v2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularily updated. This and the [Kinect v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
+* Microsoft [Kinect v2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularly updated. This and the [Kinect v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect2. This demo patch demonstrates simple and quick usage of dp.kinect2. You can also find advanced usage in the subpatch.
 
 ###Setup Guide#
@@ -13,7 +13,7 @@ Strongly recommended sources of additional learning and documentation include
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
 7. To use (optional) face tracking...  
-Download the [face modeling ZIP file](http://hidale.com/shop/dp-kinect2/#download). Open the ZIP archive.  
+Download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download). Open the ZIP archive.  
 Place all files from this ZIP archive into the same directory as dp.kinect2.
 8. Next, you must register dp.kinect2.
 
@@ -27,7 +27,7 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 * Image, depth, and IR sensor output in several formats
 * User/player identification, location, and occlusion
 * Skeleton joint tracking with orientations
-* Pointclouds
+* Point clouds
 * Data available in native Max route format or OSC
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings
@@ -52,10 +52,10 @@ v0.25.1 YUV alignment, added both 64 and 32-bit Max support, require AVX ready C
 ###Known Issues, Limitations, Report Problems#
 * Detailed face tracking, speech recognition, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft limitations.
-* Frame rates dropping to 15fps are due to a Microsoft design decision to keep frames in sync even if it must drop to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames.
+* Microsoft made a design decision to keep frames in sync even if it must drop the framerate to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames. There is no workaround.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
-* IR data has been intentionally degraded by Microsoft. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been logged with Microsoft in [private forum](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/64aad451-2339-49bf-8c18-fe31b63da97f/ir-data-degraded-only-12-values-in-possible-range-being-utilized-leading-to-poor-image?forum=kinectv2sdk). They have acknowledged this is their issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround.
-* The Kinect v2 drivers do not dependably report the absence of a Kinect. This is a known Microsoft issue reported in the [private forum](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/9bd79fb6-39de-44d0-8cb9-166d513fe2bc/ikinectsensor-getisavailable-method-fails?forum=kinectv2sdk). Therefore, you can "open" a Kinect even when one isn't plugged in. You will get the last known data (which could be zeros). If you set @unique=1, then no data will be output.
+* Microsoft has intentionally degraded the IR data. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been logged with Microsoft in [private forum](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/64aad451-2339-49bf-8c18-fe31b63da97f/ir-data-degraded-only-12-values-in-possible-range-being-utilized-leading-to-poor-image?forum=kinectv2sdk). They have acknowledged this is their issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround.
+* Microsoft's driver for the Kinect v2 does not dependably report the existence or absence of a Kinect. This is a known Microsoft issue reported in the [private forum](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/9bd79fb6-39de-44d0-8cb9-166d513fe2bc/ikinectsensor-getisavailable-method-fails?forum=kinectv2sdk). Therefore, you can "open" a Kinect even when one isn't plugged in. Or the driver might report there is no Kinect even though there is one plugged in. The result is sometimes the "open" will fail. Or you will get a successful open yet get repeatedly the last known data (which could be zeros). If you set @unique=1, then no data will be output.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
