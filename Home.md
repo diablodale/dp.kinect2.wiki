@@ -25,8 +25,9 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 
 ###Major Features#
 * Image, depth, and IR sensor output in several formats
-* User/player identification, location, and occlusion
+* User identification, location, and occlusion
 * Skeleton joint tracking with orientations
+* Body properties
 * Point clouds
 * Data available in native Max route format or OSC
 * Data filtering, smoothing, rotation to gravity, synchronization
@@ -73,7 +74,7 @@ colormap = 1920x1080
 dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation) plus the below.
 
 **Face Properties**  
-`@faces=1` will additionally enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them.
+`@faceprop=1` will enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. This output may be moved into a separate attribute to optimize resources before the final release.
 
     OSC below (max route friendly @skeletonformat=1 is also supported)
     --------------------------------------------------------------------    
@@ -92,3 +93,26 @@ For example:
 * `/face/2/lefteyeclosed 0 1.0` face on skeleton 2 has the left eye open and Kinect is very confident
 * `/face/2/lookingaway 1 1.0` face on skeleton 2 is looking away and Kinect is very confident
 * `/face/2/lookingaway 1 0.5` face on skeleton 2 is probably partially looking away and Kinect is only somewhat confident
+
+**Body Properties**  
+`@bodyprop=1` (previously @trait) will enable output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values.
+
+    OSC below (max route friendly @skeletonformat=1 is also supported)
+    --------------------------------------------------------------------    
+    /restricted/id isrestricted confidence
+    /handstate/id/left thehandstate confidence
+    /handstate/id/right state confidence
+    /lean/id lean_x lean_y confidence
+
+* `id` is a long integer matching a tracked skeleton
+* `isrestricted` is an integer (0=false, 1=true) representing if the body is restricted from a full range of motion
+* `thehandstate` is a string representing one of the five [hand states](http://msdn.microsoft.com/en-us/library/dn799273#ID4EOC) of: unknown, nottracked, open, closed, lasso
+* `lean_x` and `lean_y` are floats representing [left, right, forward, and backward leaning](http://msdn.microsoft.com/en-us/library/dn785526.aspx) of the body. The values range between -1.0 (left or back) and 1.0 (right or front) in both directions, where 1.0 roughly corresponds to 45 degrees of lean.
+* `confidence` is a floating point number representing the confidence result. The value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence
+
+For example:
+* `/restricted/2 1 1.0` skeleton 2 appears restricted from full motion and Kinect is very confident
+* `/handstate/2/left open 1.0` left hand on skeleton 2 appears to be open and Kinect is very confident
+* `/handstate/2/right lasso 0.5` right hand on skeleton 2 appears to be a lasso and Kinect is only somewhat confident
+* `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
+* `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
