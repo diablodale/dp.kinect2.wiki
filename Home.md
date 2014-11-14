@@ -69,6 +69,8 @@ colormap = 1920x1080
 * There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2. This may change if enough customers ask for other formats.
 * Near mode and seated mode are no longer needed by the Kinect v2 sensor. It works in all scenarios. Setting these attributes will be ignored.
 * The @soundinfo attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
+* The face tracking pose `scale` is always 1.0 _until_ you enable `@facesuau=1` Shape/Anim units output. When enabled, the `scale` value will be updated.
+* The face tracking `translation` coordinate is the same as the head skeleton joint. If you enable `@facesuau` or `@face3dmodel` it will be further refined to be a more exact head pivot point to use with face modeling.
 
 ###Reference Documentation#
 dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation) plus the below.
