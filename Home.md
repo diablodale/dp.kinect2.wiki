@@ -123,3 +123,6 @@ For example:
 * `/handstate/2/right lasso 0.5` right hand on skeleton 2 appears to be a lasso and Kinect is only somewhat confident
 * `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
 * `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
+
+**Animation Unit (AU) smoothing**  
+`@facesuausmooth` are five floats representing a holt double smoothing algorithm. This is the same smoothing algorithm that is applied to the joints with `@smoothing`. The default is no AU smoothing `0.0 0.0 0.0 0.0 0.0`. The [five floating point parameters are listed in order by MSDN](http://msdn.microsoft.com/en-us/library/jj131024.aspx).
