@@ -33,18 +33,21 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings
 * Sound position/location
-* Basic face tracking including face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
+* Basic face tracking including pose, rotation, translation, and key 2D points
+* Face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
+* Face tracking animation units
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of dp.kinect and jit.openni to aid in migration
 
 ###Major Features Net Yet Implemented in Beta#
-* Detailed face tracking
+* Face tracking shape units and 3D model
 * Speech recognition
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v0.29 added face tracking animation units, basic face 2D points    
 v0.28 fixed registration issue that occurred on some active directory computers  
 v0.27 added sound position/location, basic face tracking and face properties, and depth camera intrinsics  
 v0.26 removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK  
