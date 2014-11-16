@@ -74,6 +74,8 @@ colormap = 1920x1080
 * The @soundinfo attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
 * The face tracking pose `scale` value is always 1.0 _until_ you enable `@facesuau=1` or `@face3dmodel` output. When either is enabled, the `scale` value will be updated.
 * The face tracking pose `translation` coordinate values is always the same as the head skeleton joint _until_ you enable `@facesuau` or `@face3dmodel` output. When either is enabled, the `translation` coordinate will be further refined to be a more exact head pivot point to use with 3D face modeling.
+* Face 2D points are limited at this time. Only `@face2dpoints=2` is supported which provides the [basic five 2D alignment](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facepointtype.aspx) points of: left eye, right eye, nose, left mouth corner, and right mouth corner. 
+* Face animation units (AU) on the Kinect v2 are different than Kinect v1. There are now [17 AUs and they have different meanings](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx). At this time, only `@facesuau=2` is supported.
 
 ###Reference Documentation#
 dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific documentation is ready, please use the [existing reference documentation for dp.kinect](https://github.com/diablodale/dp.kinect/wiki#reference-documentation) plus the below.
