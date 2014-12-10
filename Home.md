@@ -40,7 +40,7 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 * Output is compatible with the output of dp.kinect and jit.openni to aid in migration
 
 ###Major Features Net Yet Implemented in Beta#
-* Face tracking shape units and 3D model
+* Face tracking shape units and 3D model. These features are ready. However, there is a bug in Kinect20.Face.DLL which crashes after 5-10 minutes of stress testing. I have escalated to Microsoft and I am waiting for them to isolate the problem.
 * Speech recognition
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
