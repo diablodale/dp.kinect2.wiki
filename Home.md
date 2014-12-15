@@ -36,22 +36,22 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 * Basic face tracking including pose, rotation, translation, and key 2D points
 * Face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
 * Face tracking animation units
+* Speech recognition
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of dp.kinect and jit.openni to aid in migration
 
 ###Major Features Net Yet Implemented in Beta#
 * Face tracking shape units and 3D model. These features are ready. However, there is a bug in Kinect20.Face.DLL which crashes after 5-10 minutes of stress testing. I have escalated to Microsoft and I am waiting for them to isolate the problem.
-* Speech recognition
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v0.32 added speech recognition, audio to tracked body correlation, some optimizations  
 v0.31.1 optimized face tracking code, workaround for Kinect20.Face.DLL crash on exit  
 v0.29 added face tracking animation units, basic face 2D points  
 v0.28 fixed registration issue that occurred on some active directory computers  
 v0.27 added sound position/location, basic face tracking and face properties, and depth camera intrinsics  
-v0.26 removed AVX CPU requirement, compiled with Kinect v2.0 final release SDK
 
 ###Known Issues, Limitations, Report Problems#
 * Detailed face tracking, speech recognition, IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
