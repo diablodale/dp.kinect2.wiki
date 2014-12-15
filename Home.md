@@ -133,8 +133,22 @@ For example:
 **Animation Unit (AU) smoothing**  
 `@facesuausmooth` are five floats representing a holt double smoothing algorithm. This is the same smoothing algorithm that is applied to the joints with `@smoothing`. The default is no AU smoothing `0.0 0.0 0.0 0.0 0.0`. The [five floating point parameters are listed in order by MSDN](http://msdn.microsoft.com/en-us/library/jj131024.aspx).
 
-**Face Model 2D points**
+**Face Model 2D points**  
 `@face2dpoints` Enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 detailed points, 2=Kinect v2 basic points, 3=Kinect v2 detailed points. At this time, [1=Kinect v1 points](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) are not available on dp.kinect2. Only values 2 and 3 are available.
 
 * 2: Kinect v2 basic points are the (x,y) coordinates of [these basic face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facepointtype.aspx) listed in the same order.  
 * 3: Kinect v2 detailed points are the (x,y) coordinates of [these defailed face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.highdetailfacepoints.aspx) listed in the same order.
+
+**Sound Correlation to Tracked Bodies**  
+`@soundinfooutput=2` will additionally output a message indicating a correlation between heard sound and tracked bodies. You must also have `@skeleton` enabled. This new message will list all tracked bodies which the Kinect calculates are correlated with the heard sound. You might use this information to determine who is engaging with the Kinect or who is speaking.
+
+    OSC below (max route friendly @skeletonformat=1 is also supported)  
+    --------------------------------------------------------------------    
+    /soundbodies BodyID1 BodyID2 BodyID3 ...
+
+* `BodyIDx...` are integers which indicate tracked bodies which are correlated with the heard sound
+
+For example:
+* `/soundbodies 4` tracked body #4 is correlated with the heard sound
+* `/soundbodies 3 1` tracked bodies #3 and #1 are correlated with the heard sound
+* `/soundbodies 1 2 3 4 5 6` tracked bodies #1, #2, #3, #4, #5, and #6 are correlated with the heard sound
