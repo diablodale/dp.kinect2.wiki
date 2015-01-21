@@ -6,7 +6,7 @@ Strongly recommended sources of additional learning and documentation include
 * The demo patch included with dp.kinect2. This demo patch demonstrates simple and quick usage of dp.kinect2. You can also find advanced usage in the subpatch.
 
 ###Setup Guide#
-1. Install Windows 8 or newer for 64-bit. This is one of the [Microsoft requirements](http://msdn.microsoft.com/en-us/library/dn791991.aspx).
+1. Verify your computer satisfies [Microsoft's hardware and operating system requirements](https://msdn.microsoft.com/en-us/library/dn782036.aspx).
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
 3. Install [Kinect for Windows SDK 2.x](http://www.microsoft.com/en-us/download/details.aspx?id=44561) or the Kinect v2 runtime.
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
