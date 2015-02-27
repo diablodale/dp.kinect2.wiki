@@ -44,7 +44,7 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
-v0.35 enabled HD face tracking, 3D face models, animination/shape units, and skin/hair color  
+v0.35 enabled HD face tracking, 3D face models, animination/shape units, skin/hair color  
 v0.34 multiple patcher support, better Kinect Studio support, perf optimizations  
 v0.32 added speech recognition, audio to tracked body correlation, some optimizations  
 v0.31.1 optimized face tracking code, workaround for Kinect20.Face.DLL crash on exit  
