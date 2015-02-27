@@ -35,34 +35,32 @@ Place all files from this ZIP archive into the same directory as dp.kinect2.
 * Sound position/location
 * Basic face tracking including pose, rotation, translation, and key 2D points
 * Face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
-* Face tracking animation units
+* HD Face tracking animation/shape units, 3D model, HD 3D points, skin/hair color.
 * Speech recognition
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of dp.kinect and jit.openni to aid in migration
-
-###Major Features Net Yet Implemented in Beta#
-* Face tracking shape units and 3D model. These features are ready. However, there is a bug in Kinect20.Face.DLL which crashes after 5-10 minutes of stress testing. I have escalated to Microsoft and I am waiting for them to isolate the problem.
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v0.35 enabled HD face tracking, 3D face models, animination/shape units, and skin/hair color  
 v0.34 multiple patcher support, better Kinect Studio support, perf optimizations  
 v0.32 added speech recognition, audio to tracked body correlation, some optimizations  
 v0.31.1 optimized face tracking code, workaround for Kinect20.Face.DLL crash on exit  
 v0.29 added face tracking animation units, basic face 2D points  
 v0.28 fixed registration issue that occurred on some active directory computers  
-v0.27 added sound position/location, basic face tracking and face properties, and depth camera intrinsics  
+
 
 ###Known Issues, Limitations, Report Problems#
-* Face tracking shape units, HD 2D face points, and face 3D models are unavailable due to a bug in Kinect20.Face.DLL which crashes after 5-10 minutes of stress testing. I have escalated to Microsoft and I am waiting for them to isolate the problem.
+* With stress testing using a repeating Kinect Studio clip, a bug in the Kinect 2.0 runtime from Microsoft was found when HD face tracking features are used. A private thread in their runtime accesses memory which is unavailable causing a crash in the runtime. The issue was escalated to Microsoft and they reproduced it. They have no fix at this time. It is possible that the crash will not be seen in real-world usage. I recommend solid testing of any solutions that use HD face tracking to ensure stability.
 * IR emitter control and some esoteric attributes (e.g. sensorrate, gravsmooth) are not yet implemented.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft limitations.
 * Microsoft made a design decision to keep frames in sync even if it must drop the framerate to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames. There is no workaround.
 * Microsoft does not support color camera control, tilt motor control, or multiple sensors with the Kinect v2 sensor.
 * Microsoft has intentionally degraded the IR data. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been logged with Microsoft in [private forum](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/64aad451-2339-49bf-8c18-fe31b63da97f/ir-data-degraded-only-12-values-in-possible-range-being-utilized-leading-to-poor-image?forum=kinectv2sdk). They have acknowledged this is their issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround.
 * Microsoft's driver for the Kinect v2 does not dependably report the existence or absence of a Kinect. This is a known Microsoft issue reported in the [private forum](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/9bd79fb6-39de-44d0-8cb9-166d513fe2bc/ikinectsensor-getisavailable-method-fails?forum=kinectv2sdk). Therefore, you can "open" a Kinect even when one isn't plugged in. Or the driver might report there is no Kinect even though there is one plugged in. The result is sometimes the "open" will fail. Or you will get a successful open yet get repeatedly the last known data (which could be zeros). If you set @unique=1, then no data will be output.
-* When you create a dp.kinect2 object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
+* When you create a dp.kinect2 object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2013 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=40784
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
 ###Compatibility with dp.kinect##
