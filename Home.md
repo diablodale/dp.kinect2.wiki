@@ -14,7 +14,8 @@ Strongly recommended sources of additional learning and documentation include
 6. Place all files from this ZIP archive into a common directory.
 7. To use (optional) face tracking...  
 Download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download). Open the ZIP archive.  
-Place all files from this ZIP archive into the same directory as dp.kinect2.
+Place all files from this ZIP archive into the same directory as the dp.kinect2 external.  
+For a 64-bit setup, that means dp.kinect2.mxe64, Kinect20.Face.x64.dll, and NuiDatabase\ will all be in the same folder.
 8. Next, you must register dp.kinect2.
 
 ###Register dp.kinect2#
