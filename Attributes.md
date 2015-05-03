@@ -99,7 +99,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `gravrot [off]` Enable or disable rotation of the Kinect relative to gravity to be sent out the OSC/skeleton output on every bang. The output is a message of 4 floats representing an angle of rotation in degrees around a vector (a, x, y, z). An example of usage is to set the `@rotate` attribute on a jit.anim.node to these values.
 
-`hardware [unknown]` Identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows. This value is not always specific and may require the Kinect to be open and operating.
+`hardware [unknown]` Identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows, 3=Kinect v2 for Windows. This value is not always specific and may require the Kinect to be open and operating.
 
 `idkinect [unknown]` Identifies the USB id for the specific Kinect associated with this specific dp.kinect2. This enables multiple Kinect v2's to be used on a single Windows computer once Microsoft supports multiple use. You can retrieve a list of possible USB ids by sending the message `getusbidlist` to dp.kinect2.
 
