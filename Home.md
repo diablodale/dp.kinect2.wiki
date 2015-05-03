@@ -90,7 +90,10 @@ dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific docu
 
 `close` Closes the connection to the currently open Kinect
 
-`getusbidlist` Returns a list of symbols representing unique USB ID's for all Kinects attached to the computer on dumpout. Use one of these symbols to set the `@idkinect` attribute of a given dp.kinect. At this time, Microsoft only supports one Kinect2 per computer. The values returned by this message may change in the future when Microsoft supports more Kinect2 sensors attached to the same computer.
+`getusbidlist` Returns a list of symbols representing unique ID's for all Kinects attached to the computer on dumpout. Use one of these symbols to set the `@idkinect` attribute of a given dp.kinect. At this time, Microsoft only supports one Kinect2 per computer and the only ID value that will be output is `defaultkinectid`. The values returned by this message may change in the future when Microsoft supports more Kinect2 sensors attached to the same computer.
+
+    getusbidlist      <-- sent to the inlet
+    usbidlist defaultkinectid      <-- received from the dumpout outlet
 
 `pixeltoskel` Takes a series of three numbers representing a depth pixel (x column, y row, z depth value) from a depthmap and transforms it into a real world (skeleton space) x, y, z coordinates. The behavior of this message is affected by the values of `@distmeter` and `@flipx`. An example:
 
@@ -98,6 +101,9 @@ dp.kinect2 is very compatible with dp.kinect. Until the dp.kinect2 specific docu
     pixeltoskel -0.42012 0.294084 2.4    <-- received from the outlet
 
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
+
+###Special Dumpout Messages#
+With the Kinect v1 and dp.kinect, some messages were automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max. In dp.kinect2, those messages `newkinect` and `lostkinect` are not implemented due to unreliability in the Microsoft APIs for detecting plugged/unplugged sensors.
 
 ###dp.kinect2 unique features#
 
