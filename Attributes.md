@@ -151,11 +151,7 @@ For example:
 
 `irmapres [640x480]` Choice of resolution for the IR matrix where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware.
 
-`nearmode [off]` Choice on/off to enable the Kinect's [near mode support](http://msdn.microsoft.com/en-us/library/hh973078.aspx#Depth_Ranges). It enables tracking users as close to the sensor as 0.4 meters while also reducing the maximum to 3 meters. Not all Kinect hardware supports this mode.
-
 `playermap [off]` Choice on/off of playermap matrix data to be output on the 4th outlet. `@depthmap` must be 2=depth+indices to output this matrix.
-
-`seated [off]` Choice on/off of the skeleton tracking optimization for [seated people](http://msdn.microsoft.com/en-us/library/hh973077.aspx).
 
 `skeleton [off]` Choice of skeleton tracking output via OSC/route on the 5th outlet where 0=off, 1=joints, and 2=joints + orientation of joints.
 
