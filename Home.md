@@ -178,3 +178,13 @@ For example:
 * `/soundbodies 4` tracked body #4 is correlated with the heard sound
 * `/soundbodies 3 1` tracked bodies #3 and #1 are correlated with the heard sound
 * `/soundbodies 1 2 3 4 5 6` tracked bodies #1, #2, #3, #4, #5, and #6 are correlated with the heard sound
+
+###Attributes#
+Attributes are now [documented on their own page](wiki/Attributes).
+
+###Depth, Color, IR, Playermap, Point Cloud#
+Depthmap, color image, infrared image, playermap, and point cloud data (all matrix-based) are now [documented on their own page](wiki/Matrix-Based-Data).
+
+###Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data#
+User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
+
