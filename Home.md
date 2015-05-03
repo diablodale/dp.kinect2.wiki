@@ -66,7 +66,7 @@ colormap = 1920x1080
 * The `@soundinfo` attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
 * The `@sync` attribute is not available in dp.kinect2. All frames are sync'd by Microsoft as described in the Known Issues section.
 * Microsoft does not support control of the IR emitter, color camera processing, or audio processing. Therefore, the following parameters are not present on dp.kinect2: `iremitter, autoexposure, autowhitebalance, backlight, brightness, contrast, exposure, frameinterval, gain, gamma, hue, powerfreq, saturation, sharpness, whitebalance, autogain, echocancel`.
-* Kinect v2 works in all seated, near, and far situations. Therefore, the parameters are not available on dp.kinect2: `@seated, @nearmode`.
+* Kinect v2 sensor works in all seated, near, and far situations while also having a 0.5 - 8 meter range. Therefore, these parameters are not available on dp.kinect2: `@seated, @nearmode, @depthrange`.
 * Kinect v2 does not have a tilt motor within itself. Therefore, the `@elevation` attribute will only output the basic elevation relative to the horizon.
 * The following esoteric parameters are not available on dp.kinect2: `@gravsmooth, @facerate, @sensorrate`
 
