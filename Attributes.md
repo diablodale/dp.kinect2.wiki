@@ -31,10 +31,6 @@ For example:
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
-### Color Camera Settings
-
-Microsoft does not allow control of the Kinect v2 color camera settings.
-
 ###Face Tracking
 Below are the attributes related to face tracking. Please also reference the [face tracking message output](https://github.com/diablodale/dp.kinect2/wiki/Message-based-Data#face-tracking) to understand more details on the output.
 
@@ -84,6 +80,8 @@ For example:
 `depthfocal [hardware dependent]` Depth camera focal length in pixels.
 
 `depthfov [hardware dependent]` Depth camera field of view in degrees as a list of three floats: horizontal, vertical, diagonal.
+
+`depthintrinsics [hardware dependent]` Depth camera intrinsics as a list of seven floats as defined at https://msdn.microsoft.com/en-us/library/microsoft.kinect.kinect.cameraintrinsics.aspx
 
 `elevation [0]` Get the physical elevation angle in degrees of the Kinect relative to the horizon.
 
