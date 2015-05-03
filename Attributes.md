@@ -85,7 +85,7 @@ For example:
 
 `depthfov [hardware dependent]` Depth camera field of view in degrees as a list of three floats: horizontal, vertical, diagonal.
 
-`elevation [0]` Get or set the physical elevation angle of the Kinect; there are safety limits imposed by design. It is possible to set this elevation attribute to a value not possible to reach due to the motor and joint design. If you do so, then the Kinect motor will reach its limit and stop. If you then query this attribute, it will then provide the actual elevation the Kinect was able to reach.
+`elevation [0]` Get the physical elevation angle in degrees of the Kinect relative to the horizon.
 
 `floor [0. 0. 0. 0. 0. 0.]` List of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 describe the x, y, z coordinates for a point on the plane and the second 3 are the i, j, k of a vector normal to the plane. These same values are output with the floor OSC message. An example of usage is to send the x, y, z point coordinates to the `@position` attribute on a jit.anim.node and the i, j, k normal vector to the `@lookat` attribute on that same jit.anim.node.
 
