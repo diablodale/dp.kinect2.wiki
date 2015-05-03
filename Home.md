@@ -65,8 +65,8 @@ colormap = 1920x1080
 * Face animation units (AU) on the Kinect v2 are different than Kinect v1. There are now [17 AUs and they have different meanings](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx). At this time, only `@facesuau=2` is supported.
 * The `@soundinfo` attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
 * The `@sync` attribute is not available in dp.kinect2. All frames are sync'd by Microsoft as described in the Known Issues section.
-* Microsoft does not support control of the IR emitter or color camera parameters (exposure, white balance, etc.). Therefore, these parameters are not present on dp.kinect2.
-* Near or seated mode selection is no longer needed by the Kinect v2 sensor. It works in all scenarios. Therefore, these parameters are not available on dp.kinect2.
+* Microsoft does not support control of the IR emitter, color camera processing, or audio processing. Therefore, the following parameters are not present on dp.kinect2: `iremitter, autoexposure, autowhitebalance, backlight, brightness, contrast, exposure, frameinterval, gain, gamma, hue, powerfreq, saturation, sharpness, whitebalance, autogain, echocancel`.
+* Kinect v2 works in all seated, near, and far situations. Therefore, the parameters are not available on dp.kinect2: `@seated, @nearmode`.
 * Kinect v2 does not have a tilt motor within itself. Therefore, the `@elevation` attribute will only output the basic elevation relative to the horizon.
 * The following esoteric parameters are not available on dp.kinect2: `@gravsmooth, @facerate, @sensorrate`
 
@@ -103,80 +103,6 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 ###Special Dumpout Messages#
 With the Kinect v1 and dp.kinect, some messages were automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max. In dp.kinect2, those messages `newkinect` and `lostkinect` are not implemented due to unreliability in the Microsoft APIs for detecting plugged/unplugged sensors.
-
-###dp.kinect2 unique features#
-
-**Face Properties**  
-`@faceprop=1` (previously @faces=1) will enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. This output may be moved into a separate attribute to optimize resources before the final release.
-
-    OSC below (max route friendly @skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
-    /face/id/property result confidence
-
-* `id` is a long integer matching a tracked skeleton
-* `property` is a string representing one of the eight [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) tracked
-* `result` is an integer (0=false, 1=true) representing the detected state of the property
-* `confidence` is a floating point number representing the confidence result. The value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence
-
-For example:
-* `/face/2/happy 1 1.0` face on skeleton 2 expresses happiness and Kinect is very confident
-* `/face/2/happy 1 0.5` face on skeleton 2 may express happiness and Kinect is only somewhat confident
-* `/face/2/happy 0 1.0` face on skeleton 2 does not express happiness and Kinect is very confident
-* `/face/2/lefteyeclosed 1 1.0` face on skeleton 2 has the left eye closed and Kinect is very confident
-* `/face/2/lefteyeclosed 0 1.0` face on skeleton 2 has the left eye open and Kinect is very confident
-* `/face/2/lookingaway 1 1.0` face on skeleton 2 is looking away and Kinect is very confident
-* `/face/2/lookingaway 1 0.5` face on skeleton 2 is probably partially looking away and Kinect is only somewhat confident
-
-**Body Properties**  
-`@bodyprop=1` (previously @trait) will enable output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values.
-
-    OSC below (max route friendly @skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
-    /restricted/id isrestricted confidence
-    /handstate/id/left thehandstate confidence
-    /handstate/id/right state confidence
-    /lean/id lean_x lean_y confidence
-
-* `id` is a long integer matching a tracked skeleton
-* `isrestricted` is an integer (0=false, 1=true) representing if the body is restricted from a full range of motion
-* `thehandstate` is a string representing one of the five [hand states](http://msdn.microsoft.com/en-us/library/dn799273#ID4EOC) of: unknown, nottracked, open, closed, lasso
-* `lean_x` and `lean_y` are floats representing [left, right, forward, and backward leaning](http://msdn.microsoft.com/en-us/library/dn785526.aspx) of the body. The values range between -1.0 (left or back) and 1.0 (right or front) in both directions, where 1.0 roughly corresponds to 45 degrees of lean.
-* `confidence` is a floating point number representing the confidence result. The value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence
-
-For example:
-* `/restricted/2 1 1.0` skeleton 2 appears restricted from full motion and Kinect is very confident
-* `/handstate/2/left open 1.0` left hand on skeleton 2 appears to be open and Kinect is very confident
-* `/handstate/2/right lasso 0.5` right hand on skeleton 2 appears to be a lasso and Kinect is only somewhat confident
-* `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
-* `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
-
-**Animation Units (AU) and Shape Units (SU)**  
-`@facesuau` enables Animation unit (AU) and Shape Unit (SU) output. There are three values: 0=disabled, 1=Kinectv1 AU/SU, 2=Kinectv2 AU/SU. The output format is the same with dp.kinect and dp.kinect2. _However_, the meaning of the v1 and v2 AU/SUs are different. [v1 is documented](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) with dp.kinect.  Microsoft did not make the Kinect v2 backwards compatible wit v1 and they did not follow the Candide-3 face model. The model with the Kinect v2 and therefore with dp.kinect2 is a Microsoft proprietary model. At this time, there is only brief Microsoft documentation:
-* [Animation Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx)
-* [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx)
-
-**Animation Unit (AU) smoothing**  
-`@facesuausmooth` are five floats representing a holt double smoothing algorithm. This is the same smoothing algorithm that is applied to the joints with `@smoothing`. The default is no AU smoothing `0.0 0.0 0.0 0.0 0.0`. The [five floating point parameters are listed in order by MSDN](http://msdn.microsoft.com/en-us/library/jj131024.aspx).
-
-**Face Model 2D points**  
-`@face2dpoints` Enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 detailed points, 2=Kinect v2 basic points, 3=Kinect v2 detailed points. At this time, [1=Kinect v1 points](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) are not available on dp.kinect2. Only values 2 and 3 are available.
-
-* 2: Kinect v2 basic points are the (x,y) coordinates of [these basic face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facepointtype.aspx) listed in the same order.  
-* 3: Kinect v2 detailed points are the (x,y) coordinates of [these defailed face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.highdetailfacepoints.aspx) listed in the same order.
-
-**Sound Correlation to Tracked Bodies**  
-`@soundinfooutput=2` will additionally output a message indicating a correlation between heard sound and tracked bodies. You must also have `@skeleton` enabled. This new message will list all tracked bodies which the Kinect calculates are correlated with the heard sound. You might use this information to determine who is engaging with the Kinect or who is speaking.
-
-    OSC below (max route friendly @skeletonformat=1 is also supported)  
-    --------------------------------------------------------------------    
-    /soundbodies BodyID1 BodyID2 BodyID3 ...
-
-* `BodyIDx...` are integers which indicate tracked bodies which are correlated with the heard sound
-
-For example:
-* `/soundbodies 4` tracked body #4 is correlated with the heard sound
-* `/soundbodies 3 1` tracked bodies #3 and #1 are correlated with the heard sound
-* `/soundbodies 1 2 3 4 5 6` tracked bodies #1, #2, #3, #4, #5, and #6 are correlated with the heard sound
 
 ###Attributes#
 Attributes are now [documented on their own page](wiki/Attributes).
