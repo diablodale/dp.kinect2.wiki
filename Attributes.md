@@ -81,7 +81,7 @@ For example:
 
 `depthfov [hardware dependent]` Depth camera field of view in degrees as a list of three floats: horizontal, vertical, diagonal.
 
-`depthintrinsics [hardware dependent]` Depth camera intrinsics as a list of seven floats as defined at https://msdn.microsoft.com/en-us/library/microsoft.kinect.kinect.cameraintrinsics.aspx
+`depthintrinsics [hardware dependent]` Depth camera intrinsics as a list of seven floats defined at https://msdn.microsoft.com/en-us/library/microsoft.kinect.kinect.cameraintrinsics.aspx
 
 `elevation [0]` Get the physical elevation angle in degrees of the Kinect relative to the horizon.
 
