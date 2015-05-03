@@ -66,17 +66,18 @@ The output of the external is nearly compatible with dp.kinect and benefits from
 * The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original matrix sizes of dp.kinect, you can resize or crop the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
 depthmap, IR, playermap, pointcloud = 512x424  
 colormap = 1920x1080
-* When the IR (infrared) output is set to the long type with @irtype=1, these values will range from 0&rarr;65535. This is different than the 0&rarr;1023 range of dp.kinect. This wider range is due to the increased precision and fidelity of the Kinect v2 sensor. If you must have the original 0&rarr;1023 range, you can use jit.op, jit.expr, or other matrix operators to scale the values in the matrix output. Please note the IR data bug (described above) that Microsoft has not fixed.
-* There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using @rotatemethod=2. This may change if enough customers ask for other formats.
+* When the IR (infrared) output is set to the long type with `@irtype=1`, these values will range from 0&rarr;65535. This is different than the 0&rarr;1023 range of dp.kinect. This wider range is due to the increased precision and fidelity of the Kinect v2 sensor. If you must have the original 0&rarr;1023 range, you can use jit.op, jit.expr, or other matrix operators to scale the values in the matrix output. Please note the IR data bug (described above) that Microsoft has not fixed.
+* There are only quaternion hierarchical orientation values available (no absolute, no matrix) and they do not rotate by gravity using `@rotatemethod=2`. This may change if enough customers ask for other formats.
 * The face tracking pose `scale` value is always 1.0 _until_ you enable `@facesuau=1` or `@face3dmodel` output. When either is enabled, the `scale` value will be updated.
 * The face tracking pose `translation` coordinate values is always the same as the head skeleton joint _until_ you enable `@facesuau` or `@face3dmodel` output. When either is enabled, the `translation` coordinate will be further refined to be a more exact head pivot point to use with 3D face modeling.
 * Face 2D points compatible with both dp.kinect and dp.kinect2 are limited to `@face2dpoints=2`.This provides the [basic five 2D alignment](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facepointtype.aspx) points of: left eye, right eye, nose, left mouth corner, and right mouth corner.
 * Face animation units (AU) on the Kinect v2 are different than Kinect v1. There are now [17 AUs and they have different meanings](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx). At this time, only `@facesuau=2` is supported.
-* The @soundinfo attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
+* The `@soundinfo` attribute is only updated when dp.kinect2 is banged. This is different than dp.kinect which constantly updated the attribute.
+* The `@sync` attribute is not available in dp.kinect2. All frames are sync'd by Microsoft as described in the Known Issues section.
 * Microsoft does not support control of the IR emitter or color camera parameters (exposure, white balance, etc.). Therefore, these parameters are not present on dp.kinect2.
 * Near or seated mode selection is no longer needed by the Kinect v2 sensor. It works in all scenarios. Therefore, these parameters are not available on dp.kinect2.
 * Kinect v2 does not have a tilt motor within itself. Therefore, the `@elevation` attribute will only output the basic elevation relative to the horizon.
-* The following esoteric parameters are not available on dp.kinect2: @gravsmooth, @facerate, @sensorrate
+* The following esoteric parameters are not available on dp.kinect2: `@gravsmooth, @facerate, @sensorrate`
 
 ##Reference Documentation#
 
