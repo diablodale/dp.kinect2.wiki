@@ -28,13 +28,13 @@ For a 64-bit setup, that means dp.kinect2.mxe64, Kinect20.Face.x64.dll, and NuiD
 * Image, depth, and IR sensor output in several formats
 * User identification, location, and occlusion
 * Skeleton joint tracking with orientations
-* Body properties
+* Body properties (basic hand tracking, lean, body restriction)
 * Point clouds
 * Data available in native Max route format or OSC
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings
 * Sound position/location
-* Basic face tracking including pose, rotation, translation, and key 2D points
+* Basic face tracking including pose, rotation, translation, bounding box, and key 2D points
 * Face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
 * HD Face tracking animation/shape units, 3D model, HD 3D points, skin/hair color.
 * Speech recognition
