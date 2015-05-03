@@ -137,8 +137,6 @@ For example:
 
 `depthmap [off]` Choice of depthmap to be output on the 1st outlet where 0=off, 1=depth, and 2=depth+player indices.
 
-`depthrange [standard]` Choice of depth ranges: 0=standard, 1=overflow values, and 2=extended/no limit. The Kinect SDK provides more information on [depth ranges](http://msdn.microsoft.com/en-us/library/hh973078.aspx#Depth_Ranges).
-
 `depthmapres [640x480]` Choice of resolution for the depthmap where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware capabilities.
 
 `flooronbang [off]` Choice on/off to output the `@floor` attribute values via OSC/route outlet for every bang. More efficient than querying the attribute if you need the data on every bang.
