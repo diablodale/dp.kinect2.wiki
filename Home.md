@@ -20,7 +20,7 @@ For a 64-bit setup, that means dp.kinect2.mxe64, Kinect20.Face.x64.dll, and NuiD
 
 ###Register dp.kinect2#
 1. Open the dp.kinect2 patch from the ZIP archive.
-2. When you were [granted access](http://hidale.com/shop/dp-kinect2/) to the limited beta, you received two emails; one with your unique registration name and another with your registration key. You need both of these.
+2. If you want a 14-day trial test period for dp.kinect2, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect2/) for dp.kinect2, please use the registration name and key you were provided.
 3. Register dp.kinect2 by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
 ![3 Steps to Register](https://hidale.com/wp-content/uploads/2014/08/how_register.png)
 
