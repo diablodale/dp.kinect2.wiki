@@ -45,6 +45,7 @@ For a 64-bit setup, that means dp.kinect2.mxe64, Kinect20.Face.x64.dll, and NuiD
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v1.0.1 production release, no longer beta  
 v0.36 fixed occasional @translate issue on joints and pointcloud  
 v0.35 enabled HD face tracking, 3D face models, animination/shape units, skin/hair color  
 v0.34 multiple patcher support, better Kinect Studio support, perf optimizations  
