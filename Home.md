@@ -8,7 +8,7 @@ Strongly recommended sources of additional learning and documentation include
 ###Setup Guide#
 1. Verify your computer satisfies [Microsoft's hardware and operating system requirements](https://msdn.microsoft.com/en-us/library/dn782036.aspx).
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
-3. Install [Kinect for Windows SDK 2.x](http://www.microsoft.com/en-us/download/details.aspx?id=44561) or the [Kinect v2.x runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
+3. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
 4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need a lot of bandwidth.
 5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
@@ -16,7 +16,10 @@ Strongly recommended sources of additional learning and documentation include
 Download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download). Open the ZIP archive.  
 Place all files from this ZIP archive into the same directory as the dp.kinect2 external.  
 For a 64-bit setup, that means dp.kinect2.mxe64, Kinect20.Face.x64.dll, and NuiDatabase\ will all be in the same folder.
-8. Next, you must register dp.kinect2.
+8. To use (optional) speech recognition...  
+Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
+Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=43662) for your needed language(s). Please note, the demo patcher includes an example that uses the EN-US language.
+9. Next, you must register dp.kinect2.
 
 ###Register dp.kinect2#
 1. Open the dp.kinect2 patch from the ZIP archive.
