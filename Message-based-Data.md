@@ -155,18 +155,17 @@ An example of using this data is to position a jit.gl.gridshape plane using a ji
 It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
 
 ###Face Tracking#
-See the demo patcher included in the dp.kinect2 download for example usage. The subpatch within it uses face tracking.
-
 Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2 supports a maximum of six faces. Most of the data output in face tracking is affected by `@flipx`, `@distmeter` and `@skeletonformat` values; where they are not, it will be specifically noted. Face data is not rotated by gravity or elevation; you will need to do that yourself with jit.anim.node or custom calculations.
 
-Face tracking first requires a tracked skeleton and then will begin to find, distinguish, and converge on the face. Data for face tracking is output on the OSC/route message outlet.
+Face tracking first requires a tracked skeleton and then will begin to find, distinguish, and converge on the face. Data for face tracking is output on the OSC/route message outlet. Some face features (shape units, HD 2D face points, and 3D model) require a completely captured/modeled face. This capture is drastically slow compared to the Kinect v1. The status of this capture can be seen with the `modelstatus` message
 
 `@faces=1` will always output the bounding box around the face in color coordinate space and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
 
     OSC                                                  Max route  
     ----------------------------------------------------------------------------------------------------  
     /face/id/bounds left top right bottom                face id bounds left top right bottom  
-    /face/id/pose scale xrot yrot zrot xtrn ytrn ztrn    face id pose scale xrot yrot zrot xtrn ytrn ztrn
+    /face/id/pose scale xrot yrot zrot xtrn ytrn ztrn    face id pose scale xrot yrot zrot xtrn ytrn ztrn  
+    /face/id/modelstatus collection capture              face id modelstatus collection capture
 
 * `left` is a long integer that represents the leftmost X coordinate of the bounding box
 * `top` is a long integer that represents the topmost Y coordinate of the bounding box
@@ -175,6 +174,8 @@ Face tracking first requires a tracked skeleton and then will begin to find, dis
 * `scale` is a float where 1.0 means that it is equal in size to the loaded 3D model (in the model space)
 * `xrot`, `yrot`, `zrot` are floats of Euler rotation angles in degrees of rotation around X, Y, and Z axis
 * `xtrn`, `ytrn`, `ztrn` are floats of 3D translations on the X, Y, and Z axis in real-world space
+* `collection` is a long integer bitfield that represents the [collection needs](https://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facemodelbuildercollectionstatus.aspx)
+* `capture` is a long integer that represents the [capture status](https://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facemodelbuildercapturestatus.aspx)
 
 **2D Face Points**  
 `@face2dpoints` enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 detailed points, 2=Kinect v2 basic points, 3=Kinect v2 detailed points. At this time, `1=Kinect v1 detailed points` are not available on dp.kinect2. Only values 2 and 3 are available.
