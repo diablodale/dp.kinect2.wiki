@@ -155,9 +155,9 @@ An example of using this data is to position a jit.gl.gridshape plane using a ji
 It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
 
 ###Face Tracking#
-Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2 supports a maximum of six faces. Most of the data output in face tracking is affected by `@flipx`, `@distmeter` and `@skeletonformat` values; where they are not, it will be specifically noted. Face data is not rotated by gravity or elevation; you will need to do that yourself with jit.anim.node or custom calculations.
+Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2 supports tracking faces on all tracked skeletons. Data for face tracking is output on the OSC/route message outlet and most is affected by `@flipx`, `@distmeter` and `@skeletonformat` values; where they are not, it will be specifically noted. Face data is not rotated by gravity or elevation; you will need to do that yourself with jit.anim.node or custom calculations.
 
-Face tracking first requires a tracked skeleton and then will begin to find, distinguish, and converge on the face. Data for face tracking is output on the OSC/route message outlet. Some face features (shape units, HD 2D face points, and 3D model) require a completely captured/modeled face. This capture is drastically slow compared to the Kinect v1. The status of this capture can be seen with the `modelstatus` message
+**Some face features (shape units, hidef 2D points, and 3D model) require a fully captured/modeled face. This full capture is: a) drastically slow compared to the Kinect v1; b) large facial hair tends to interfere; and c) requires the face to be rotated slowly in four directions. The status of this capture can be seen with the `modelstatus` message.**
 
 `@faces=1` will always output the bounding box around the face in color coordinate space and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
 
@@ -178,10 +178,10 @@ Face tracking first requires a tracked skeleton and then will begin to find, dis
 * `capture` is a long integer that represents the [capture status](https://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facemodelbuildercapturestatus.aspx)
 
 **2D Face Points**  
-`@face2dpoints` enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 detailed points, 2=Kinect v2 basic points, 3=Kinect v2 detailed points. At this time, `1=Kinect v1 detailed points` are not available on dp.kinect2. Only values 2 and 3 are available.
+`@face2dpoints` enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 hidef points, 2=Kinect v2 basic points, 3=Kinect v2 hidef points. At this time, `1=Kinect v1 hidef points` are not available on dp.kinect2. Only values 2 and 3 are available.
 
 * 2: Kinect v2 basic points are the (x,y) coordinates of [these 5 basic face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.facepointtype.aspx) listed in the same order.  
-* 3: Kinect v2 detailed points are the (x,y) coordinates of [these defailed face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.highdetailfacepoints.aspx) listed in the same order.
+* 3: Kinect v2 hidef points are the (x,y) coordinates of [these defailed face points](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.highdetailfacepoints.aspx) listed in the same order. These require a fully captured face; see `modelstatus` message.
 
 The output of OSC is below with the Max route format `@skeletonformat=1` following the same pattern as previous examples.
 
@@ -196,7 +196,7 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 **Face Shape and Animation Units**  
 `@facesuau` will enable animation unit (AU) and shape unit (SU) output for tracked faces. There are three values: 0=disabled, 1=Kinectv1 AU/SU, 2=Kinectv2 AU/SU. You can smooth these values with `@facesuausmooth`. The output format is the same with dp.kinect and dp.kinect2. _However_, the meaning of the v1 and v2 AU/SUs are different. [v1 is documented](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) with dp.kinect.  Microsoft did not make the Kinect v2 backwards compatible wit v1 and they did not follow the Candide-3 face model. The model with the Kinect v2 and therefore with dp.kinect2 is a Microsoft proprietary model. At this time, there is only brief Microsoft documentation:
 * [Animation Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx)
-* [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx)
+* [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx) require a fully captured face; see `modelstatus` message
 
 The output of OSC is below with the Max route format `@skeletonformat=1` following the same pattern as previous examples.
 
@@ -211,7 +211,9 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 * au1, au2, ... are floats representing the respective AUs described in the MSDN documentation
 
 **3D Face Model**  
-`@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. Unfortunately, Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx#ID4EXC) on this feature and cautions in their forums that the 3D model could change in future SDK updates.
+`@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. The 3D face models require a fully captured face; see `modelstatus` message.
+
+Unfortunately, Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx#ID4EXC) on this feature and cautions in their forums that the 3D model could change in future SDK updates.
 
 The data is available in one of two formats:
 
