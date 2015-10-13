@@ -129,9 +129,9 @@ For example:
 * `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
 * `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
 
-`colormap [off]` Choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB from YUV, and 3=YUV. Kinect v1 hardware does not have enough bandwidth to output color and IR data at the same time.
+`colormap [off]` Choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB (legacy), and 3=YUV. **Please note** that all known versions of Max 5, 6, and 7 incorrectly manipulate YUV data. You will have slight shifts in tint, saturation, and brightness. This is a core Max bug. If you need high color fidelity, then work with RGB matrices.
 
-`colormapres [640x480]:` Choice of resolution for colormap where 0=80x60, 1=320x240, 2=640x480, and 3=1280x960. Not all resolutions are supported given Kinect hardware capabilities and `@colormap` choice.
+`colormapres [1920x1080]:` Choice of resolution for colormap is fixed on the v2 Kinect hardware. If you need other resolutions, you can use objects like jit.matrix to resize or crop them.
 
 `type [long]` choice of number format for depthmap matrix: long, float32, or float64.
 
