@@ -213,9 +213,9 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 **3D Face Model**  
 `@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. The 3D face models require a fully captured face; see `modelstatus` message.
 
-Unfortunately, Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx#ID4EXC) on this feature and cautions in their forums that the 3D model could change in future SDK updates.
+[![dp.kinect2 face model render](http://hidale.com/wp-content/uploads/2016/02/dpkinect2face-150x150.png)](http://hidale.com/wp-content/uploads/2016/02/dpkinect2face.png) Unfortunately, Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx#ID4EXC) on this feature and cautions in their forums that the 3D face model could change in future SDK updates. For now with SDK 2.0 on which dp.kinect2 is written, there are 1347 vertices making 2630 triangles.
 
-The data is available in one of two formats:
+This 3D face data is available in one of two formats:
 
 1) `@face3dmodel=1` will output the `triangles` list describing counterclockwise triangles. Each triangle is a group of 9 values representing three 3D vertices; each vertex being an xyz coordinate
 
