@@ -1,4 +1,3 @@
-# dp.kinect2 Version 1.1 Updates
 Below is supplemental documentation for the v1.1 updates to dp.kinect2. You can download version 1.1 from https://hidale.com/shop/dp-kinect2/
 
 * dp.kinect comes in a Max package for easy install and better integration into Max
