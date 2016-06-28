@@ -1,0 +1,1 @@
+Please see the help file included with the new v1.1 release of dp.kinect2. It includes "bubble" comments at key points in every patch.
