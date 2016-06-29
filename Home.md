@@ -119,8 +119,8 @@ Depthmap, color image, infrared image, playermap, and point cloud data (all matr
 User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
 
 ###Standalone Application and Collectives
-You can create standalone applications with dp.kinect2. All standard features of dp.kinect2 will work. If you use optional face features, you will need to copy the Kinect20.Face.xxx.dll and the NuiDatabase folder into the support subfolder of your application.
+Standalone applications can be created with dp.kinect2. All standard features of dp.kinect2 will work. If you use the optional face features, you will need to copy the Kinect20.Face.xxx.dll and the NuiDatabase folder into the support subfolder of your application.
 
-Collectives can also be created. All standard features should work. However, face features are not available due to a bug in Max. I have created a workaround for this bug and it will be available in dp.kinect2 v1.1.
+Collectives can also be created and all standard features will work. Max 6 and Max 7 have a limitation; the optional files needed for face tracking can not be directly included within the collective file. I have created a workaround in dp.kinect v1.1. In addition, you must copy the Kinect20.Face.xxx.dll and the NuiDatabase folder into the same directory as the collective.
 
 Please remember that your license for dp.kinect2 is only for one computer. You or your customers will need to purchase additional licenses for each computer on which your standalone or collective runs.
