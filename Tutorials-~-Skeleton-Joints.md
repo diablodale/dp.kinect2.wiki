@@ -1,6 +1,6 @@
 ### Tutorials
-[Basic - Viewing a Depthmap](https://github.com/diablodale/dp.kinect2/wiki/Tutorials#viewing-a-depthmap)
-[Intermediate - Skeleton Joints](https://github.com/diablodale/dp.kinect2/wiki/Tutorials-~-Skeleton-Joints#skeleton-joints)
+* [Basic - Viewing a Depthmap](https://github.com/diablodale/dp.kinect2/wiki/Tutorials#viewing-a-depthmap)
+* [Intermediate - Skeleton Joints](https://github.com/diablodale/dp.kinect2/wiki/Tutorials-~-Skeleton-Joints#skeleton-joints)
 
 ## Skeleton Joints
 
