@@ -12,11 +12,13 @@ This tutorial will teach you a simple way to view a depthmap from your Kinect. A
 10. Connect the output of the message object to the inlet of the dp.kinect2 object. The open message is needed to start/open a connection to your Kinect sensor.
 11. Create a jit.pwindow object.
 12. Connect the first outlet of the dp.kinect2 to the inlet of the jit.pwindow object. There are six outlets on dp.kinect2; each for a different type of data. We will only use the first one in this tutorial.
-13. Your patch should look similar to this.
+13. Your patch should look similar to this  
+![](https://cloud.githubusercontent.com/assets/679350/16730372/dc1a14da-4772-11e6-809f-c1f92c1b4957.png)
 14. Lock your patch to make it easier to interact.
 15. Click the open message. Click the toggle to turn it on. You should not have any red errors in your Max console window.
 
-Congratulations! You should now see a depthmap in the jit.pwindow similar to this.
+Congratulations! You should now see a depthmap in the jit.pwindow.  
+![](https://cloud.githubusercontent.com/assets/679350/16730371/dbed9e5a-4772-11e6-981d-461d1010f9ad.png)
 
 The jit.pwindow expects to receive a grey scale image matrix with values ranging from 0.0 to 1.0. We used arguments on dp.kinect2 to specify floating point values in the matrix output. Those values are distance from the sensor, in meters, for every pixel. You might see a lot of white in the image. That is because the distance of those pixels from the Kinect sensor is 1.0 meters *or greater*. It is likely the sensor can view a wall behind you. That wall is probably more than one meter away from the sensor. Therefore, all those pixels have values that are greater than 1.0 (meters) and are shown as white in the jit.window. 
 
@@ -30,6 +32,7 @@ jit.op applies a math operation to every cell in the matrix it receives. We want
 19. Connect the first outlet of dp.kinect2 to the inlet of jit.op.
 20. Connect the outlet of jit.op to the inlet of jit.pwindow.
 
-Good work! You should now see a new depthmap with a wider range of grey for the distance.
+Good work! You should now see a new depthmap with a wider range of grey for the distance.  
+![](https://cloud.githubusercontent.com/assets/679350/16730369/dbc2df26-4772-11e6-80b1-25070b960832.png)
 
 If you want to learn more, please see the help file included with the new v1.1 release of dp.kinect2. Each section tab of the help file includes comments at key locations of the patch. You can also read the [reference documentation](https://github.com/diablodale/dp.kinect2/wiki).
