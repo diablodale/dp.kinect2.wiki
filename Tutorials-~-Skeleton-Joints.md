@@ -7,7 +7,7 @@
 This tutorial will teach you how to get the real-world x, y, z position of your left hand relative to the Kinect sensor.
 
 1. Create a new blank patch
-2. Create a dp.kinect2 object in your patch with the arguments `@skeleton 1 @skeletonformat 1`. This instructs the dp.kinect2 object to output joint locations and to use a native Max message format for that data. You can also output OSC format data by using the default @skeletonformat.
+2. Create a dp.kinect2 object in your patch with the arguments `@skeleton 1 @skeletonformat 1`. This instructs the dp.kinect2 object to output joint locations and to use a native Max message format for that data. OSC format data is also supported and is the default for backwards compatibility.
 3. You should not have any red errors in your Max console window. You can view this console window using the Windows menu on the toolbar or pressing control+m. If you have errors, please refer to those errors and the [setup guide](https://github.com/diablodale/dp.kinect2/wiki#setup-guide).
 4. Like many objects in Max, dp.kinect2 requires you to `bang` it to receive data from it. If you are not familiar with this, please visit the jitter tutorials that come with Max.
 5. Create a toggle object.
