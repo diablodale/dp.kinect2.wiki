@@ -1,3 +1,9 @@
+### Tutorials
+* [Basic - Viewing a Depthmap](https://github.com/diablodale/dp.kinect2/wiki/Tutorials#viewing-a-depthmap)
+* [Intermediate - Skeleton Joints](https://github.com/diablodale/dp.kinect2/wiki/Tutorials-~-Skeleton-Joints#skeleton-joints)
+
+## Viewing a Depthmap
+
 This tutorial will teach you a simple way to view a depthmap from your Kinect. A depthmap is an image that represents the distance to surfaces as seen from your Kinect sensor. Below we will display this depthmap as a monochrome image.
 
 1. Create a new blank patch
