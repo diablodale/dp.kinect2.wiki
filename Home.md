@@ -15,10 +15,10 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 10. Next, you must register dp.kinect2.
 
 ###Register dp.kinect2#
-1. Open the dp.kinect2 patch from the ZIP archive.
-2. If you want a 14-day trial test period for dp.kinect2, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect2/) for dp.kinect2, please use the registration name and key you were provided.
-3. Register dp.kinect2 by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
-![3 Steps to Register](https://cloud.githubusercontent.com/assets/679350/16730276/546e61c6-4772-11e6-86a7-3aa1718b7595.png)
+1. Open the dp.kinect2 help patch.
+2. If you want a trial test period for dp.kinect2, you can register easily with two steps  
+![2 Steps to Trial](https://cloud.githubusercontent.com/assets/679350/16835429/00e76cb6-49b9-11e6-942d-9a06a98ed2e2.png)
+3. When you [purchase a license](http://hidale.com/shop/dp-kinect2/) for dp.kinect2, please use the same register tab and provide it your registration name and key.
 
 ###Major Features#
 * Image, depth, and IR sensor output in several formats
