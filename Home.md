@@ -21,21 +21,18 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 3. When you [purchase a license](http://hidale.com/shop/dp-kinect2/) for dp.kinect2, please use the same register tab and provide it your registration name and key.
 
 ###Major Features#
-* Image, depth, and IR sensor output in several formats
+* Color image, depth, and IR sensor output in many pixel formats
 * User identification, location, and occlusion
 * Skeleton joint tracking with orientations
-* Body properties (basic hand tracking, lean, body restriction)
-* Point clouds
-* Data available in native Max route format or OSC
-* Data filtering, smoothing, rotation to gravity, synchronization
-* Accelerometer readings
-* Sound position/location
-* Basic face tracking including pose, rotation, translation, bounding box, and key 2D points
-* Face properties like happy, wearing glasses, eye closed, mouth open, engaged, looking away, and more
-* HD Face tracking animation/shape units, 3D model, HD 3D points, skin/hair color.
-* Speech recognition
+* Body properties, hand tracking, lean, body restriction
+* Point clouds, accelerometer, and gravity
+* Sound location and strength; speech recognition
+* Face tracking with pose, rotation, translation, bounding boxes, key 2D and 3D points, smiling, eye engagement, eye open/closed, mouth open/closed, skin/hair color, face 3D modeling with animation/shape units
+* Data alignment, filtering, smoothing, rotation to gravity
+* jit.anim.node can be connected to recalculate the Kinect data for a VR world, compensate for your Kinect's location, or to coordinate and combine multiple Kinect sensors
+* Output data in native Max messages or OSC; compatible with the output of dp.kinect and jit.openni to aid in migration
 * Two levels of error messages to aid in debugging
-* Output is compatible with the output of dp.kinect and jit.openni to aid in migration
+* Support for collections, packages, and executables
 
 ###Terms of Use, Licensing, Conditions, and Warranty#
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
