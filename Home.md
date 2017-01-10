@@ -41,6 +41,7 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ###Recent Changes#
+v1.1.20170110 provide more helpful error messages for problems during registration  
 v1.1.20160922 fix issue [#28](https://github.com/diablodale/dp.kinect2/issues/28) (setting @facesuausmooth before starting Kinect causes crash)  
 v1.1.20160705 production release with [new features and changes](https://github.com/diablodale/dp.kinect2/wiki/v1.1-What's-New%3F)  
 v1.0.1 production release, no longer beta  
