@@ -1,6 +1,6 @@
 dp.kinect2 supports a normal compliment of Max attributes plus the following. They are grouped here in the same way they are visibly grouped in the Max inspector. Defaults are within brackets [] after the attribute name below, for example: `myattributename [off]`
 
-### Audio and Speech
+### Audio and Speech #
 
 `silenceprecise [OS specific]` The number of milliseconds of silence needed before completing a recognition. This attribute is used when the recognition is **not ambiguous**. For example, in a grammar which has two sentences, "new game please" and "new game", a non-ambiguous recognition would be "new game please."
 
@@ -31,7 +31,7 @@ For example:
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
-###Face Tracking
+### Face Tracking #
 Below are the attributes related to face tracking. Please also reference the [face tracking message output](https://github.com/diablodale/dp.kinect2/wiki/Message-based-Data#face-tracking) to understand more details on the output.
 
 `faces [0]` Kinect v2 can track up to six faces. When enabled, it will output messages related to the 2D bounding box of the face, rotation, translation, and the scale relative to the standard face model.
@@ -69,7 +69,7 @@ For example:
 * `/face/2/lookingaway 1 1.0` face on skeleton 2 is looking away and Kinect is very confident
 * `/face/2/lookingaway 1 0.5` face on skeleton 2 is probably partially looking away and Kinect is only somewhat confident
 
-### Physical
+### Physical #
 
 `accel [0. -1. 0. 0.]` Four float vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The coordinate system is centered on the sensor, and is a right-handed coordinate system with positive z in the direction the sensor is pointing at. In the default sensor rotation (horizontal, level placement), this will return the vector (0, -1.0, 0, 0). The w value of the Vector4 is always set to 0.0.
 
@@ -105,7 +105,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `verbose [off]` Enable or disable verbose error and warning messages to be output in the Max window to aid debugging.
 
-### Visual
+### Visual #
 
 `bodyprop [off]` Enables output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values.
 
@@ -153,7 +153,7 @@ For example:
 
 `unique [off]` Choice on/off to limit output of depth, color, IR, or playermap matrices to be 0=always output on a bang or 1=only output when unique. Therefore, if you set this value to be on (1), it is possible for you to bang the object yet not have matrices output. This is **much** more efficient than using a jit.change object.
 
-### Visual Adjustment
+### Visual Adjustment #
 
 `align [off]` Choice of alignment for the color frame to the depth frame where 0=none and 1=color aligned to the depth frame.
 
