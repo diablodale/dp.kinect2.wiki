@@ -40,16 +40,13 @@ User location messages, also known as center of mass, are generated when `@skele
 
 * `userid` is an long integer and is the same unique playerID from the matching user identification message
 * `x, y, z` are floating point numbers representing the real-world location of the person's center of mass relative to the Kinect sensor. Their values are influenced by the attributes `@distmeter`, `@flipx`, `@rotatemethod`, and `@translate`.
-* q is an integer bit field that indicates the "quality" of the person's location. It is possible to have no, one, or multiple quality flags at the same time.
-
-Quality bitflag values:
-
-    1  Part of the player's body is out of frame to the camera's right.
-    2  Part of the player's body is out of frame to the camera's left.
-    4  Part of the player's body is out of frame above the camera's field of view.
-    8  Part of the player's body is out of frame below the camera's field of view.
-        
-    Example: quality = 5 indicates the player's body is out of frame to the camera's right and above.
+* q is an integer bit field that indicates the "quality" of the person's location. It is possible to have no, one, or multiple quality flags at the same time. The bit flags are summed together.
+  Quality bitflag values are:  
+  1 = Part of the player's body is out of frame to the camera's right.  
+  2 = Part of the player's body is out of frame to the camera's left.  
+  4 = Part of the player's body is out of frame above the camera's field of view.  
+  8 = Part of the player's body is out of frame below the camera's field of view.  
+  _Example:_ quality = 5 indicates the player's body is out of frame to the camera's right (1) and above (4). 1 + 4 = 5.
 
 Examples:
 
@@ -194,7 +191,7 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 * As an example, if you select `2=Kinect v2 basic points` there are 5 points, therefore 10 integers will be output
 
 **Face Shape and Animation Units**  
-`@facesuau` will enable animation unit (AU) and shape unit (SU) output for tracked faces. There are three values: 0=disabled, 1=Kinectv1 AU/SU, 2=Kinectv2 AU/SU. You can smooth these values with `@facesuausmooth`. The output format is the same with dp.kinect and dp.kinect2. _However_, the meaning of the v1 and v2 AU/SUs are different. [v1 is documented](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) with dp.kinect.  Microsoft did not make the Kinect v2 backwards compatible wit v1 and they did not follow the Candide-3 face model. The model with the Kinect v2 and therefore with dp.kinect2 is a Microsoft proprietary model. At this time, there is only brief Microsoft documentation:
+`@facesuau` will enable animation unit (AU) and shape unit (SU) output for tracked faces. There are three values: `0=disabled, 1=Kinectv1 AU/SU, 2=Kinectv2 AU/SU.` You can smooth these values with `@facesuausmooth`. The output format is the same with dp.kinect and dp.kinect2. _However_, the meaning of the v1 and v2 AU/SUs are different. [v1 is documented](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) with dp.kinect.  Microsoft did not make the Kinect v2 backwards compatible with v1 and they did not follow the Candide-3 face model. The model with the Kinect v2 and therefore with dp.kinect2 is a Microsoft proprietary model. At this time, there is only brief Microsoft documentation:
 * [Animation Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx)
 * [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx) require a fully captured face; see `modelstatus` message
 
@@ -218,29 +215,29 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 This 3D face data is available in one of two formats:
 
 1) `@face3dmodel=1` will output the `triangles` list describing counterclockwise triangles. Each triangle is a group of 9 values representing three 3D vertices; each vertex being an xyz coordinate
-
-    OSC below (@skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
-    /face/id/triangles t1_v1_x t1_v1_y t1_v1_z t1_v2_x t1_v2_y t1_v2_z t1_v3_x t1_v3_y t1_v3_z ...
-
-* `t1_v1_x`, `t1_v1_y`, `t1_v1_z` are floats representing the x, y, z coordinates in local face coordinate space for the first vertex of the triangle
-* `t1_v2_x`, `t1_v2_y`, `t1_v2_z` are floats representing the x, y, z coordinates in local face coordinate space for the second vertex of the triangle
-* `t1_v3_x`, `t1_v3_y`, `t1_v3_z` are floats representing the x, y, z coordinates in local face coordinate space for the third vertex of the triangle
-* the above grouping of 9 repeats to describe all triangles in the model
+   ```
+   OSC below (@skeletonformat=1 is also supported)
+   --------------------------------------------------------------------    
+   /face/id/triangles t1_v1_x t1_v1_y t1_v1_z t1_v2_x t1_v2_y t1_v2_z t1_v3_x t1_v3_y t1_v3_z ...
+   ```
+   * `t1_v1_x`, `t1_v1_y`, `t1_v1_z` are floats representing the x, y, z coordinates in local face coordinate space for the first vertex of the triangle
+   * `t1_v2_x`, `t1_v2_y`, `t1_v2_z` are floats representing the x, y, z coordinates in local face coordinate space for the second vertex of the triangle
+   * `t1_v3_x`, `t1_v3_y`, `t1_v3_z` are floats representing the x, y, z coordinates in local face coordinate space for the third vertex of the triangle
+   * the above grouping of 9 repeats to describe all triangles in the model
 
 2) `@face3dmodel=2` will output a long list of indices and then a long list of 3D points in that index order. Each triangle is described by three index values representing the three vertices in counterclockwise order. The index value is used as a lookup to find the index'th 3D point in the second list. The second list is a series of 3D points; each point being an xyz coordinate. A single 3D point will likely be referenced by its index more than one time because the triangles in the face model will share vertices.
-
-    OSC below (@skeletonformat=1 is also supported)  
-    --------------------------------------------------------------------  
-    /face/id/indices t1_v1_idx t1_v2_idx t1_v3_idx t2_v1_idx t2_v2_idx t2_v3_idx ...  
-    /face/id/vertices v1_x v1_y v1_z v2_x v2_y v2_z ...
-
-* `t1_v1_idx`, `t1_v2_idx`, `t1_v3_idx` are long integers representing the index lookup for the first, second, and third 3D point for each vertex of the first triangle
-* `t2_v1_idx`, `t2_v2_idx`, `t2_v3_idx` are long integers representing the index lookup for the first, second, and third 3d point for each vertex of the second triangle
-* The above pattern repeats until all triangles in the model are described with each their three indices
-* `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
-* `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
-* The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
+   ```
+   OSC below (@skeletonformat=1 is also supported)  
+   --------------------------------------------------------------------  
+   /face/id/indices t1_v1_idx t1_v2_idx t1_v3_idx t2_v1_idx t2_v2_idx t2_v3_idx ...  
+   /face/id/vertices v1_x v1_y v1_z v2_x v2_y v2_z ...
+   ```
+   * `t1_v1_idx`, `t1_v2_idx`, `t1_v3_idx` are long integers representing the index lookup for the first, second, and third 3D point for each vertex of the first triangle
+   * `t2_v1_idx`, `t2_v2_idx`, `t2_v3_idx` are long integers representing the index lookup for the first, second, and third 3d point for each vertex of the second triangle
+   * The above pattern repeats until all triangles in the model are described with each their three indices
+   * `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
+   * `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
+   * The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
 
 **Face Properties**  
 `@faceprop=1` will enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. This output may be moved into a separate attribute to optimize resources before the final release.
