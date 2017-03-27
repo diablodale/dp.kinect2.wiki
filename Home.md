@@ -1,6 +1,6 @@
 dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup guide, and reference documentation.
 
-###Setup Guide#
+### Setup Guide #
 1. Verify [Microsoft's hardware and operating system requirements](https://dev.windows.com/en-us/kinect/hardware-setup). You will need the 64-bit version of Windows 8.1 or newer.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
 3. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
@@ -14,7 +14,7 @@ Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en
 Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=43662) for your needed languages. (Microsoft already installed English.)
 10. Next, you must register dp.kinect2.
 
-###Register dp.kinect2#
+### Register dp.kinect2 #
 1. Open the dp.kinect2 help patch.
 2. If you want a trial test period for dp.kinect2, you can register easily with two steps  
 ![2 Steps to Trial](https://cloud.githubusercontent.com/assets/679350/16835429/00e76cb6-49b9-11e6-942d-9a06a98ed2e2.png)
@@ -23,7 +23,7 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 5. Please use the same register tab in the help patch. Please type your registration name in the field beside the _register_ button.
 6. Click this register button and use the dialog box that appears to select your registration key (.dpreg file).
 
-###Major Features#
+### Major Features #
 * Color image, depth, and IR sensor output in many pixel formats
 * User identification, location, and occlusion
 * Skeleton joint tracking with orientations
@@ -37,16 +37,16 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 * Two levels of error messages to aid in debugging
 * Support for collections, packages, and executables
 
-###Terms of Use, Licensing, Conditions, and Warranty#
+### Terms of Use, Licensing, Conditions, and Warranty #
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
-###Recent Changes#
+### Recent Changes #
 v1.1.20170110 provide more helpful error messages for problems during registration  
 v1.1.20160922 fix issue [#28](https://github.com/diablodale/dp.kinect2/issues/28) (setting @facesuausmooth before starting Kinect causes crash)  
 v1.1.20160705 production release with [new features and changes](https://github.com/diablodale/dp.kinect2/wiki/v1.1-What's-New%3F)  
 v1.0.1 production release, no longer beta  
 
-###Compatibility with dp.kinect##
+### Compatibility with dp.kinect #
 The output of the external is nearly compatible with dp.kinect and benefits from the new v2 sensor's higher resolution. Still, there are some known differences:
 * The size of the output matrices can not be changed on the Kinect 2. If you set matrix size attributes on dp.kinect2, it will ignore them. If you must have the original matrix sizes of dp.kinect, you can resize or crop the output matrices using jit.matrix or other matrix operators. Otherwise, the sizes are:  
 depthmap, IR, playermap, pointcloud = 512x424  
@@ -63,21 +63,21 @@ colormap = 1920x1080
 * Kinect v2 does not have a tilt motor within itself. Therefore, the `@elevation` attribute will only output the basic elevation relative to the horizon.
 * The following esoteric parameters are not available on dp.kinect2: `@gravsmooth, @facerate, @sensorrate`
 
-###Known Issues, Limitations, Report Problems#
+### Known Issues, Limitations, Report Problems #
 * With stress testing using a repeating Kinect Studio clip, a bug in the Kinect 2.0 runtime from Microsoft was found when HD face tracking features are used. A private thread in their runtime accesses memory which is unavailable causing a crash in the runtime. The issue was escalated to Microsoft and they reproduced it. They have no fix at this time. It is possible that the crash will not be seen in real-world usage. I recommend solid testing of any solutions that use HD face tracking to ensure stability.
 * All frames are synced by the Microsoft drivers. Out of sync or delayed frames are likely due to Microsoft limitations. Microsoft made a design decision to keep frames in sync even if it must drop the framerate to 15fps for the color camera to have enough light and therefore penalize the depth/body/ir/other frames. There is no workaround and therefore the `@sync` parameter is not available on dp.kinect2.
 * Microsoft has intentionally degraded the IR data. Intense IR regions do not linearly increase in v2.0 builds 1407 and higher _including the final release_. Instead, it over saturates, uses half the intensity bit range, and the data is poor. A bug has been logged with Microsoft in [private forum](http://social.msdn.microsoft.com/Forums/en-US/b2417c26-d2da-4286-9580-2a587aae816f/ir-frames-significantly-degraded-bad-values-in-previews-1407-and-1408?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/64aad451-2339-49bf-8c18-fe31b63da97f/ir-data-degraded-only-12-values-in-possible-range-being-utilized-leading-to-poor-image?forum=kinectv2sdk). They have acknowledged this is their issue. The problem does not exist in 1406 or earlier releases of the Kinectv2 SDK/runtime. There is no workaround.
 * Microsoft's driver for the Kinect v2 does not dependably report the existence or absence of a Kinect. This is a known Microsoft issue reported in the [private forum](http://social.msdn.microsoft.com/Forums/en-US/fe7d68b3-7051-478f-a4c8-6c4605d42c9e/how-to-determine-whether-k4w2-is-connected?forum=k4wv2devpreview) and [public forum](https://social.msdn.microsoft.com/Forums/en-US/9bd79fb6-39de-44d0-8cb9-166d513fe2bc/ikinectsensor-getisavailable-method-fails?forum=kinectv2sdk). Therefore, you can "open" a Kinect even when one isn't plugged in. Or the driver might report there is no Kinect even though there is one plugged in. The result is sometimes the "open" will fail. Or you will get a successful open yet get repeatedly the last known data (which could be zeros). If you set @unique=1, then no data will be output.
 * If you experience bugs or failures with dp.kinect2, please research past issues at  https://github.com/diablodale/dp.kinect2/issues. If you still do not find a solution to your issue, please open a new issue.
 
-##Reference Documentation#
+## Reference Documentation #
 
 Strongly recommended sources of additional learning and documentation include
 * Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
 * Microsoft [Kinect v2 programming guide](http://msdn.microsoft.com/en-us/library/dn772637.aspx). This guide is still in development by Microsoft and is regularly updated. This and the [Kinect v1 programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx) teach you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The help file included with dp.kinect2. This help file includes many simple examples using dp.kinect2. It also link to online tutorials and documentation.
 
-###Messages Supported#
+### Messages Supported #
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
 
 `open` Initializes and opens a connection to a specific Kinect. If only one Kinect is attached to the computer and no `@idkinect` has been set, then dp.kinect2 defaults to the only attached Kinect. Success/failure is reported at dumpout.
@@ -98,19 +98,19 @@ Strongly recommended sources of additional learning and documentation include
 
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
-###Special Dumpout Messages#
+### Special Dumpout Messages #
 With the Kinect v1 and dp.kinect, some messages were automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max. In dp.kinect2, those messages `newkinect` and `lostkinect` are not implemented due to unreliability in the Microsoft APIs for detecting plugged/unplugged sensors.
 
-###Attributes#
+### Attributes #
 Attributes are now [documented on their own page](wiki/Attributes).
 
-###Depth, Color, IR, Playermap, Point Cloud#
+### Depth, Color, IR, Playermap, Point Cloud #
 Depthmap, color image, infrared image, playermap, and point cloud data (all matrix-based) are now [documented on their own page](wiki/Matrix-Based-Data).
 
-###Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data#
+### Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data #
 User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
 
-###Standalone Application and Collectives
+### Standalone Application and Collectives #
 Standalone applications can be created with dp.kinect2. All standard features of dp.kinect2 will work. If you use the optional face features, you will need to copy the Kinect20.Face.xxx.dll and the NuiDatabase folder into the support subfolder of your application.
 
 Collectives can also be created and all standard features will work. Max 6 and Max 7 have a limitation; the optional files needed for face tracking can not be directly included within the collective file. I have created a workaround in dp.kinect v1.1. In addition, you must copy the Kinect20.Face.xxx.dll and the NuiDatabase folder into the same directory as the collective.
