@@ -132,9 +132,9 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 * **Please note** that all known versions of Max 5, 6, and 7 incorrectly process and display YUV data. You will have shifts in color/tint, saturation, and brightness. This is a core Max bug that I have asked Cycling74 repeatedly to fix. There is no workaround. If you need high color fidelity, then avoid YUV within Max.
 * Format 4 (RGB) and 5 (RGBA) are often useful when sending color information to OpenGL.
 
-`colortype [char]:` Choice of number format to represent color components: char or float32. The Microsoft drivers for the Kinect provide char (i.e. 8-bit) values for color components. The float32 type is available for CPU efficiency not more Kinect color accuracy. This is due to dp.kinect2's efficient pixel processing; it can provide you the float32 values more efficiently than your patch converting later. The memory size of a float32 jitter matrix is 4x larger than char. The benefit of using float32 may be more apparent if you later process the color image with filters, shaders, OpenGL, etc.
+`colortype [char]` Choice of number format to represent color components: char or float32. The Microsoft drivers for the Kinect provide char (i.e. 8-bit) values for color components. The float32 type is available for CPU efficiency not more Kinect color accuracy. This is due to dp.kinect2's efficient pixel processing; it can provide you the float32 values more efficiently than your patch converting later. The memory size of a float32 jitter matrix is 4x larger than char. The benefit of using float32 may be more apparent if you later process the color image with filters, shaders, OpenGL, etc.
 
-`colormapres [1920x1080]:` Choice of resolution for colormap is fixed on the v2 Kinect hardware. If you need other resolutions, you can use objects like jit.matrix to resize or crop them.
+`colormapres [1920x1080]` Choice of resolution for colormap is fixed on the v2 Kinect hardware. If you need other resolutions, you can use objects like jit.matrix to resize or crop them.
 
 `type [long]` choice of number format for depthmap matrix: long, float32, or float64.
 
@@ -158,7 +158,9 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 ### Visual Adjustment #
 
-`align [off]` Choice of alignment for the color frame to the depth frame where 0=none and 1=color aligned to the depth frame.
+`align [off]` Choice of alignment between the color image and the depthmap/IR/playermap/pointcloud where 0=none, 1=color to depth, 2=depth to color. There will be some slight artifacts around edges of objects because the two cameras (depth, color) on the Kinect can not occupy the same physical place; therefore they have slightly different views causing one camera to see pixels while the other camera can not see those same pixels.
+* 1 = color to depth: This will align all data and downsample them to be the same as the depthmap resolution of 512x424
+* 2 = depth to color: This will align all data and upsample them to be the same as the colormap HD resolution of 1920x1080
 
 `depthonlyplayers [off]` Choice on/off to enable filtering of the depthmap matrix data to only represent those depth pixels associated with tracked people. Requires `@depthmap=2 (depth+player indices)`
 
