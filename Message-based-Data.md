@@ -154,7 +154,7 @@ It is not necessary to enable `@flooronbang` to get this floor data in a message
 ### Face Tracking #
 Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2 supports tracking faces on all tracked skeletons. Data for face tracking is output on the OSC/route message outlet and most is affected by `@flipx`, `@distmeter` and `@skeletonformat` values; where they are not, it will be specifically noted. Face data is not rotated by gravity or elevation; you will need to do that yourself with jit.anim.node or custom calculations.
 
-**Some face features (shape units, hidef 2D points, and 3D model) require a fully captured/modeled face. This full capture is: a) drastically slow compared to the Kinect v1; b) large facial hair tends to interfere; and c) requires the face to be rotated slowly in four directions. The status of this capture can be seen with the `modelstatus` message.**
+**Some face features (shape units, hidef 2D points, 3D model, and face colors) require a fully captured/modeled face. This full capture is: a) drastically slow compared to the Kinect v1; b) large facial hair tends to interfere; and c) requires the face to be rotated slowly in four directions. The status of this capture can be seen with the `modelstatus` message.**
 
 `@faces=1` will always output the bounding box around the face in color coordinate space and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
 
@@ -238,6 +238,24 @@ This 3D face data is available in one of two formats:
    * `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
    * `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
    * The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
+
+**Face Colors (skin and hair)**  
+`@facecolors=1` will enable output of face skin and hair color. Microsoft's technology derives the face and hair color by building a complete 3D model for the face and understanding the colors of that model. This 3D model process is described above.
+
+    OSC below (max route friendly @skeletonformat=1 is also supported)
+    --------------------------------------------------------------------    
+    /face/id/haircolor red green blue alpha
+    /face/id/skincolor red green blue alpha
+
+* `id` is a long integer matching a tracked skeleton
+* `red` is a float32 representing the red component of the color
+* `green` is a float32 representing the green component of the color
+* `blue` is a float32 representing the blue component of the color
+* `alpha` is a float32 representing the alpha component of the color. It is always 1.0.
+
+For example:
+* `/face/2/haircolor 0.246 0.845 0.472 1.0` face on skeleton 2 has haircolor of red=0.246, green=0.845, blue=0.472
+* `/face/5/skincolor 0.114 0.619 0.247 1.0` face on skeleton 5 has skincolor of red=0.114, green=0.619, blue=0.247
 
 **Face Properties**  
 `@faceprop=1` will enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. This output may be moved into a separate attribute to optimize resources before the final release.
