@@ -120,16 +120,19 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 * `isrestricted` is an integer (0=false, 1=true) representing if the body is restricted from a full range of motion
 * `thehandstate` is a string representing one of the five [hand states](http://msdn.microsoft.com/en-us/library/dn799273#ID4EOC) of: unknown, nottracked, open, closed, lasso
 * `lean_x` and `lean_y` are floats representing [left, right, forward, and backward leaning](http://msdn.microsoft.com/en-us/library/dn785526.aspx) of the body. The values range between -1.0 (left or back) and 1.0 (right or front) in both directions, where 1.0 roughly corresponds to 45 degrees of lean.
-* `confidence` is a floating point number representing the confidence result. The value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence
+* `confidence` is a floating point number representing the confidence result. The value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence  
+* For example:  
+  * `/restricted/2 1 1.0` skeleton 2 appears restricted from full motion and Kinect is very confident
+  * `/handstate/2/left open 1.0` left hand on skeleton 2 appears to be open and Kinect is very confident
+  * `/handstate/2/right lasso 0.5` right hand on skeleton 2 appears to be a lasso and Kinect is only somewhat confident
+  * `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
+  * `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
 
-For example:
-* `/restricted/2 1 1.0` skeleton 2 appears restricted from full motion and Kinect is very confident
-* `/handstate/2/left open 1.0` left hand on skeleton 2 appears to be open and Kinect is very confident
-* `/handstate/2/right lasso 0.5` right hand on skeleton 2 appears to be a lasso and Kinect is only somewhat confident
-* `/lean/2 0.2 0.3 1.0` skeleton 2 is leaning slightly right, slightly forward, and Kinect is very confident
-* `/lean/2 -0.5 0.0 0.5` skeleton 2 is leaning left and Kinect is only somewhat confident
+`colormap [off]` Choice of color format to be output on the 2nd outlet where 0=off, 1=ARGB, 3=YUV, 4=RGB, and 5=RGBA.
+* **Please note** that all known versions of Max 5, 6, and 7 incorrectly process and display YUV data. You will have shifts in color/tint, saturation, and brightness. This is a core Max bug that I have asked Cycling74 repeatedly to fix. There is no workaround. If you need high color fidelity, then avoid YUV within Max.
+* Format 4 (RGB) and 5 (RGBA) are often useful when sending color information to OpenGL.
 
-`colormap [off]` Choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB (legacy), and 3=YUV. **Please note** that all known versions of Max 5, 6, and 7 incorrectly manipulate YUV data. You will have slight shifts in tint, saturation, and brightness. This is a core Max bug. If you need high color fidelity, then work with RGB matrices.
+`colortype [char]:` Choice of number format to represent color components: char or float32. The Microsoft drivers for the Kinect provide char (i.e. 8-bit) values for color components. The float32 type is available for CPU efficiency not more Kinect color accuracy. This is due to dp.kinect2's efficient pixel processing; it can provide you the float32 values more efficiently than your patch converting later. The memory size of a float32 jitter matrix is 4x larger than char. The benefit of using float32 may be more apparent if you later process the color image with filters, shaders, OpenGL, etc.
 
 `colormapres [1920x1080]:` Choice of resolution for colormap is fixed on the v2 Kinect hardware. If you need other resolutions, you can use objects like jit.matrix to resize or crop them.
 
