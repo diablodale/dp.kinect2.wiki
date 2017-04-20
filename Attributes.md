@@ -49,6 +49,8 @@ Below are the attributes related to face tracking. Please also reference the [fa
 
 `face3dmodel [0]` Enables output of a 3D model of the face in local face coordinate space. Unfortunately, Microsoft provides little documentation on this feature other than it being based on the [Candide-3 model](http://www.icg.isy.liu.se/candide/). It is one of the following values: 0=disabled, 1=output a list describing counterclockwise triangles with each triangle as a group of 9 values representing three 3D vertices, 2=will output a long list of indices and then a long list of 3D points in that index order where the index value is used as a lookup to find the index'th 3D point in the second list.
 
+`facecolors [0]` Setting to a value of `1` will enable output of face and hair color for each detected face. You will also need to enable @faces=1. Microsoft's technology derives the face and hair color by building a complete 3D model for the face and understanding the colors of that model. This color data format and the head movement requirements are [described in this face tracking section](Message-based-Data#face-tracking).
+
 `faceprop [0]` Setting to a value of `1` will enable output of [face properties](http://msdn.microsoft.com/en-us/library/dn782034.aspx#ID4EID) that provide information about the appearance or state of a user's face and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them.
 
     OSC below (max route friendly @skeletonformat=1 is also supported)
