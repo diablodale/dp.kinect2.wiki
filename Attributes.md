@@ -132,15 +132,15 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 * **Please note** that all known versions of Max 5, 6, and 7 incorrectly process and display YUV data. You will have shifts in color/tint, saturation, and brightness. This is a core Max bug that I have asked Cycling74 repeatedly to fix. There is no workaround. If you need high color fidelity, then avoid YUV within Max.
 * Format 4 (RGB) and 5 (RGBA) are often useful when sending color information to OpenGL.
 
-`colortype [char]` Choice of number format to represent color components: char or float32. The Microsoft drivers for the Kinect provide char (i.e. 8-bit) values for color components. The float32 type is available for CPU efficiency not more Kinect color accuracy. This is due to dp.kinect2's efficient pixel processing; it can provide you the float32 values more efficiently than your patch converting later. The memory size of a float32 jitter matrix is 4x larger than char. The benefit of using float32 may be more apparent if you later process the color image with filters, shaders, OpenGL, etc.
-
 `colormapres [1920x1080]` Choice of resolution for colormap is fixed on the v2 Kinect hardware. If you need other resolutions, you can use objects like jit.matrix to resize or crop them.
 
-`type [long]` choice of number format for depthmap matrix: long, float32, or float64.
+`colortype [char]` Choice of number format to represent color components: char or float32. The Microsoft drivers for the Kinect provide char (i.e. 8-bit) values for color components. The float32 type is available for CPU efficiency not more Kinect color accuracy. This is due to dp.kinect2's efficient pixel processing; it can provide you the float32 values more efficiently than your patch converting later. The memory size of a float32 jitter matrix is 4x larger than char. The benefit of using float32 may be more apparent if you later process the color image with filters, shaders, OpenGL, etc.
 
 `depthmap [off]` Choice of depthmap to be output on the 1st outlet where 0=off, 1=depth, and 2=depth+player indices.
 
 `depthmapres [640x480]` Choice of resolution for the depthmap where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware capabilities.
+
+`type [long]` choice of number format for depthmap matrix: long, float32, or float64.
 
 `flooronbang [off]` Choice on/off to output the `@floor` attribute values via OSC/route outlet for every bang. More efficient than querying the attribute if you need the data on every bang.
 
@@ -151,6 +151,11 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 `irmapres [640x480]` Choice of resolution for the IR matrix where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware.
 
 `playermap [off]` Choice on/off of playermap matrix data to be output on the 4th outlet. `@depthmap` must be 2=depth+indices to output this matrix.
+
+`pointcloud [off]` Choice of pointcloud format to be output on the optional 5th outlet where 0=off, 1=XYZ, 2=XYZW.
+* 0 = off: Pointcloud output is off by default. You must [enable the optional 5th outlet](Matrix-Based-Data#opengl-point-cloud-optional-outlet-5).
+* 1 = XYZ: The real-world XYZ location of the voxel in meters as float32
+* 2 = XYZW: The real-world XYZW location of the voxel in meters as float32. W is always 1.0. This format is sometimes useful when transforming the pointcloud with matrix math or OpenGL shaders.
 
 `skeleton [off]` Choice of skeleton tracking output via OSC/route on the 5th outlet where 0=off, 1=joints, and 2=joints + orientation of joints.
 
