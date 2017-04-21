@@ -179,7 +179,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `posconfidence [0.5]` Sets the confidence filter for skeleton positions. The confidence of a skeleton position must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect hardware. Therefore, the default allows only values of normal and high confidence.
 
-`rotatemethod [off]` Choice of the adjustment rotation applied to all Kinect data output based on the physical rotation of the Kinect. It can be 0=off, 1=simple elevation, or 2=gravity by multiple axes. This rotation is combined with rotations from jit.anim.node, @quat, @rotate, and @rotatexyz.
+`rotatemethod [off]` Choice of rotation applied to all Kinect data based on the physical rotation of the Kinect. It can be 0=off, 1=simple elevation, or 2=gravity by multiple axes. This rotation is combined with rotations from jit.anim.node, @quat, @rotate, and @rotatexyz.
 
 `orientformat [quaternion hierarchical]` Choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, and 3=4x4 rotation matrix in absolute coordinates. You must set `@skeleton=2(joints+orientation)` to receive the orientation data in your chosen format.
 
