@@ -183,8 +183,16 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `orientformat [quaternion hierarchical]` Choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, and 3=4x4 rotation matrix in absolute coordinates. You must set `@skeleton=2(joints+orientation)` to receive the orientation data in your chosen format.
 
+`position [0.0 0.0 0.0]` 3D origin of all Kinect data in the form: [x y z]. The attribute `translate` is deprecated and is only supported for backward compatibility.
+
+`quat [0.0 0.0 0.0 1.0]` Rotation of all Kinect data as a quaternion in the form: [i j k w].
+
+`rotate [0.0 0.0 0.0 1.0]` Angle of rotation (in degrees) and the xyz vector about which all Kinect data is rotated in the form: [angle x y z].
+
+`rotatexyz [0.0 0.0 0.0]` Rotation of all Kinect data as the concatenation of rotations (in degrees) about the positive x, y, and z axes in the form: [xrot yrot zrot]. Also known as Euler angles. The order of rotation is y then z then x.
+
+`scale [1.0 1.0 1.0]` 3D scaling factor of all Kinect data in the form: [x y z].
+
 `skeletonformat [OSC]` Choice for the format of messages output on the 5th outlet where 0=OSC and 1=max route friendly.
 
 `smoothing [0.5 0.5 0.5 0.05 0.04]` Five floats representing your choice of smoothing for skeleton data. The default is tuned for gesture recognition in games (some smoothing, little latency, and only filters out small jitters). These values **may not** be best for your needs. Please [read the detail Microsoft provides](http://msdn.microsoft.com/en-us/library/jj131024) which includes other suggested values for specific scenarios.
-
-`translate [0. 0. 0.]` Represents the x, y, z, coordinate translation of the Kinect from the origin. The relationship to this origin is used to adjust all data output by the Kinect.
