@@ -208,13 +208,13 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 * au1, au2, ... are floats representing the respective AUs described in the MSDN documentation
 
 **3D Face Model**  
-`@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. The 3D face models require a fully captured face; see `modelstatus` message.
+`@face3dmodel = 3, 4, 7, or 8` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. The 3D face models require a fully captured face; see `modelstatus` message.
 
 [![dp.kinect2 face model render](https://cloud.githubusercontent.com/assets/679350/20496090/0d505f86-b024-11e6-9dbf-a9007afbc6c7.png)](http://hidale.com/dpkinect2face/) Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx#ID4EXC) on this feature and cautions in their forums that the 3D face model could change in future SDK updates. For now with SDK 2.0 on which dp.kinect2 is written, there are 1347 vertices making 2630 triangles.
 
-This 3D face data is available in one of two formats:
+This 3D face data is available in several formats:
 
-1) `@face3dmodel=1` will output the `triangles` list describing counterclockwise triangles. Each triangle is a group of 9 values representing three 3D vertices; each vertex being an xyz coordinate
+3) `@face3dmodel=3` will output the `triangles` list describing counterclockwise triangles. Each triangle is a group of 9 values representing three 3D vertices; each vertex being an xyz coordinate
    ```
    OSC below (@skeletonformat=1 is also supported)
    --------------------------------------------------------------------    
@@ -225,7 +225,7 @@ This 3D face data is available in one of two formats:
    * `t1_v3_x`, `t1_v3_y`, `t1_v3_z` are floats representing the x, y, z coordinates in local face coordinate space for the third vertex of the triangle
    * the above grouping of 9 repeats to describe all triangles in the model
 
-2) `@face3dmodel=2` will output a long list of indices and then a long list of 3D points in that index order. Each triangle is described by three index values representing the three vertices in counterclockwise order. The index value is used as a lookup to find the index'th 3D point in the second list. The second list is a series of 3D points; each point being an xyz coordinate. A single 3D point will likely be referenced by its index more than one time because the triangles in the face model will share vertices.
+4) `@face3dmodel=4` will output a long list of indices and then a long list of 3D points in that index order. Each triangle is described by three index values representing the three vertices in counterclockwise order. The index value is used as a lookup to find the index'th 3D point in the second list. The second list is a series of 3D points; each point being an xyz coordinate. A single 3D point will likely be referenced by its index more than one time because the triangles in the face model will share vertices.
    ```
    OSC below (@skeletonformat=1 is also supported)  
    --------------------------------------------------------------------  
@@ -238,6 +238,11 @@ This 3D face data is available in one of two formats:
    * `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
    * `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
    * The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
+5) Not supported on the Kinect v2.
+6) Not supported on the Kinect v2.
+7) `@face3dmodel=7` will output a single 3-plane float32 matrix describing counterclockwise triangles with each triangle defined by sequential groups of three cells (xyz as the three planes) of the matrix representing the triangle's three 3D vertices. Other than it being stored in a matrix, the data is the same as (3) above.
+
+8) `@face3dmodel=8` will output two matrices; first the indices used as a lookup to find the index'th 3D point of the second matrix to create triangles. The second matrix is a 3-plane float32 matrix with each cell describing an xyz point in 3D space. This may be a more efficient format than (7) because the indices matrix will only be sent once since the triangle relationships do not change. The 3D points matrix will update often since the vertices' xyz position on a face changes with every movement. A single 3D point will likely be referenced by its index more than one time because the triangles in the face model will share vertices. Other than it being stored in a matrix, the data is the same as (4) above.
 
 **Face Colors (skin and hair)**  
 `@facecolors=1` will enable output of face skin and hair color. Microsoft's technology derives the face and hair color by building a complete 3D model for the face and understanding the colors of that model. This 3D model process is described above.
