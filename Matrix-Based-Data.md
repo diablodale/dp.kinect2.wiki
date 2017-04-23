@@ -14,7 +14,7 @@ The fourth outlet provides a jitter matrix of player identification pixels if th
 
 Each pixel of the playermap matrix matches to the identical row/column pixel in the depthmap matrix. The value of the pixel in the playermap is an integer. This integer is the same playerID that is used throughout the [message-based data](Message-based-Data) to uniquely identify users seen by the Kinect.
 
-This enables a mapping for every pixel in a depthmap if any (and which) player is associated with it. This could be used to mask/filter matrix data. A common use is to mask the depthmap based on players. This can be done automatically by enabling the attribute `@depthonlyplayers`.
+This enables a mapping for every pixel in a depthmap if any (and which) player is associated with it. This could be used to mask/filter matrix data. A common use is to mask the depthmap, colormap, or pointcloud based on players. This can be done automatically by using the attribute `@depthonlyplayers`.
 
 ### OpenGL Point Cloud (Optional Outlet 5) #
 By default, there are only four matrix outlets. You can enable this optional fifth outlet by typing the optional argument `gldepth` when you create your dp.kinect2 object. For example:
