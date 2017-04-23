@@ -182,17 +182,17 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `irgamma [1.0]` A value from 0.0 to +max which applies a traditional gamma adjustment to the irmap values. This could be used to brighten dim areas of the infrared image without overexposing the entire image.
 
+`orientformat [1 = quaternion absolute]` Choice of [skeleton joint orientation format/coordinates](Message-based-Data#skeleton-joints) where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, and 3=4x4 rotation matrix in absolute coordinates. You must set `@skeleton=2 (joints+orientation)` to receive the orientation data in your chosen format.
+
 `posconfidence [0.5]` Sets the confidence filter for skeleton positions. The confidence of a skeleton position must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect hardware. Therefore, the default allows only values of normal and high confidence.
-
-`rotatemethod [off]` Choice of rotation applied to all Kinect data based on the physical rotation of the Kinect. It can be 0=off, 1=simple elevation, or 2=gravity by multiple axes. This rotation is combined with rotations from jit.anim.node, @quat, @rotate, and @rotatexyz.
-
-`orientformat [quaternion hierarchical]` Choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, and 3=4x4 rotation matrix in absolute coordinates. You must set `@skeleton=2(joints+orientation)` to receive the orientation data in your chosen format.
 
 `position [0.0 0.0 0.0]` 3D origin of all Kinect data in the form: [x y z]. The attribute `translate` is deprecated and is only supported for backward compatibility.
 
 `quat [0.0 0.0 0.0 1.0]` Rotation of all Kinect data as a quaternion in the form: [i j k w].
 
 `rotate [0.0 0.0 0.0 1.0]` Angle of rotation (in degrees) and the xyz vector about which all Kinect data is rotated in the form: [angle x y z].
+
+`rotatemethod [off]` Choice of rotation applied to all Kinect data based on the physical rotation of the Kinect. It can be 0=off, 1=simple elevation, or 2=gravity by multiple axes. This rotation is combined with rotations from jit.anim.node, @quat, @rotate, and @rotatexyz.
 
 `rotatexyz [0.0 0.0 0.0]` Rotation of all Kinect data as the concatenation of rotations (in degrees) about the positive x, y, and z axes in the form: [xrot yrot zrot]. Also known as Euler angles. The order of rotation is y then z then x.
 
