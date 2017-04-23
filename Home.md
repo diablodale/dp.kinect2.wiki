@@ -92,7 +92,7 @@ Strongly recommended sources of additional learning and documentation include
     getusbidlist      <-- sent to the inlet
     usbidlist defaultkinectid      <-- received from the dumpout outlet
 
-`pixeltoskel` Takes a series of three numbers representing a depth pixel (x column, y row, z depth value) from a depthmap and transforms it into a real world (skeleton space) x, y, z coordinates. The behavior of this message is affected by the values of `@distmeter` and `@flipx`. An example:
+`pixeltoskel` Takes a series of three numbers representing a depth pixel (x column, y row, z depth value) from a depthmap and transforms it into real world (skeleton space) x, y, z coordinates. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
 
     pixeltoskel 110 85 2.4    <-- sent to the inlet
     pixeltoskel -0.42012 0.294084 2.4    <-- received from the outlet
