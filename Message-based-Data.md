@@ -156,14 +156,16 @@ Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2
 
 **Some face features (shape units, hidef 2D points, 3D model, and face colors) require a fully captured/modeled face. This full capture is: a) drastically slow compared to the Kinect v1; b) large facial hair tends to interfere; and c) requires the face to be rotated slowly in four directions. The status of this capture can be seen with the `modelstatus` message.**
 
-`@faces=1` will always output the bounding box around the face in color coordinate space and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
+`@faces=1` will always output the bounding box around the face in color/depth pixel coordinates and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
 
     OSC                                                  Max route  
     ----------------------------------------------------------------------------------------------------  
     /face/id/bounds left top right bottom                face id bounds left top right bottom  
+    /face/id/boundsdepth left top right bottom           face id boundsdepth left top right bottom  
     /face/id/pose scale xrot yrot zrot xtrn ytrn ztrn    face id pose scale xrot yrot zrot xtrn ytrn ztrn  
     /face/id/modelstatus collection capture              face id modelstatus collection capture
 
+* `bounds = color coordinates` and `boundsdepth = depth coordinates`
 * `left` is a long integer that represents the leftmost X coordinate of the bounding box
 * `top` is a long integer that represents the topmost Y coordinate of the bounding box
 * `right` is a long integer that represents the rightmost X coordinate of the bounding box
