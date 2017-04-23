@@ -104,14 +104,14 @@ Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a
     /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
 
 ### Body Properties # 
-`@bodyprop=1` will enable output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values.
+`@bodyprop=1` will enable output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values. Max route friendly @skeletonformat=1 is also supported.
 
-    OSC below (max route friendly @skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
-    /restricted/id isrestricted confidence
-    /handstate/id/left thehandstate confidence
-    /handstate/id/right state confidence
-    /lean/id lean_x lean_y confidence
+    OSC                                           Max route  
+    ------------------------------------------------------------------    
+    /restricted/id isrestricted confidence        restricted id isrestricted confidence
+    /handstate/id/left thehandstate confidence    handstate id left thehandstate confidence
+    /handstate/id/right state confidence          handstate id right state confidence
+    /lean/id lean_x lean_y confidence             lean id lean_x lean_y confidence
 
 * `id` is a long integer matching a tracked skeleton
 * `isrestricted` is an integer (0=false, 1=true) representing if the body is restricted from a full range of motion
@@ -159,13 +159,13 @@ Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2
 `@faces=1` will always output the bounding box around the face in color/depth pixel coordinates and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
 
     OSC                                                  Max route  
-    ----------------------------------------------------------------------------------------------------  
+    -----------------------------------------------------------------------------------------------------  
     /face/id/bounds left top right bottom                face id bounds left top right bottom  
     /face/id/boundsdepth left top right bottom           face id boundsdepth left top right bottom  
     /face/id/pose scale xrot yrot zrot xtrn ytrn ztrn    face id pose scale xrot yrot zrot xtrn ytrn ztrn  
     /face/id/modelstatus collection capture              face id modelstatus collection capture
 
-* `bounds = color coordinates` and `boundsdepth = depth coordinates`
+* `bounds` has color coordinates and `boundsdepth` has depth coordinates
 * `left` is a long integer that represents the leftmost X coordinate of the bounding box
 * `top` is a long integer that represents the topmost Y coordinate of the bounding box
 * `right` is a long integer that represents the rightmost X coordinate of the bounding box
@@ -184,10 +184,12 @@ Face tracking occurs when `@faces` is enabled with a value of `1`. The Kinect v2
 
 The output of OSC is below with the Max route format `@skeletonformat=1` following the same pattern as previous examples.
 
-    OSC below (@skeletonformat=1 is also supported)    
-    --------------------------------------------------------------------    
-    /face/id/points2d x1 y1 x2 y2 x3 y3 ...
+    OSC below (@skeletonformat=1 is also supported)    Max route
+    ----------------------------------------------------------------------------------------------  
+    /face/id/points2d x1 y1 x2 y2 x3 y3 ...            face id points2d x1 y1 x2 y2 x3 y3 ...
+    /face/id/points2ddepth x1 y1 x2 y2 x3 y3 ...       face id points2ddepth x1 y1 x2 y2 x3 y3 ...
 
+* `points2d` has color coordinates and `points2ddepth` has depth coordinates
 * `x1` and `y1` are long integers and represent the x,y coordinate in color space of point 1 of the face
 * `x2` and `y2` are long integers and represent the x,y coordinate in color space of point 2 of the face
 * As an example, if you select `2=Kinect v2 basic points` there are 5 points, therefore 10 integers will be output
