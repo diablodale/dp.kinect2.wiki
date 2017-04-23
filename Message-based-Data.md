@@ -196,15 +196,22 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 
 **Face Shape and Animation Units**  
 `@facesuau` will enable animation unit (AU) and shape unit (SU) output for tracked faces. There are three values: `0=disabled, 1=Kinectv1 AU/SU, 2=Kinectv2 AU/SU.` You can smooth these values with `@facesuausmooth`. The output format is the same with dp.kinect and dp.kinect2. _However_, the meaning of the v1 and v2 AU/SUs are different. [v1 is documented](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) with dp.kinect.  Microsoft did not make the Kinect v2 backwards compatible with v1 and they did not follow the Candide-3 face model. The model with the Kinect v2 and therefore with dp.kinect2 is a Microsoft proprietary model. At this time, there is only brief Microsoft documentation:
+
 * [Animation Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx)
 * [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx) require a fully captured face; see `modelstatus` message
 
-The output of OSC is below with the Max route format `@skeletonformat=1` following the same pattern as previous examples.
+Output examples
 
-    OSC below (@skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
+    OSC (@skeletonformat=0)  
+    -----------------------------------------------  
     /face/id/shapeunits converged scale su1 su2 ...  
-    /face/id/animunits au1 au2 ...
+    /face/id/animunits au1 au2 ...  
+      
+    Max route (@skeletonformat=1)  
+    ----------------------------------------------  
+    face id shapeunits converged scale su1 su2 ...  
+    face id animunits au1 au2 ...
+
 
 * `converged` is a long integer [0=false,1=true] when shape unit coefficients have converged to realistic values
 * `scale` is a float where 1.0 means that it is equal in size to the loaded 3D model (in the model space).
