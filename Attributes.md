@@ -174,7 +174,26 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 * 1 = color to depth: This will align all data and downsample them to be the same as the depthmap resolution of 512x424
 * 2 = depth to color: This will align all data and upsample them to be the same as the colormap HD resolution of 1920x1080
 
-`depthonlyplayers [off]` Choice on/off to enable filtering of the depthmap matrix data to only represent those depth pixels associated with tracked people. Requires `@depthmap=2 (depth+player indices)`
+`depthonlyplayers [0 = off]` Filter matrix output to have values only for those people tracked. This attribute is a bitmap value `0 - 15` allowing any combination of the four matrix outputs to be filtered. In the table below, the `x` means the data of that column is filtered.
+
+|    | depth | color | infrared | pointcloud |
+| -: | :---: | :---: | :------: | :--------: |
+|  **0** |   |   |   |   |
+|  **1** | x |   |   |   |
+|  **2** |   | x |   |   |
+|  **3** | x | x |   |   |
+|  **4** |   |   | x |   |
+|  **5** | x |   | x |   |
+|  **6** |   | x | x |   |
+|  **7** | x | x | x |   |
+|  **8** |   |   |   | x |
+|  **9** | x |   |   | x |
+| **10** |   | x |   | x |
+| **11** | x | x |   | x |
+| **12** |   |   | x | x |
+| **13** | x |   | x | x |
+| **14** |   | x | x | x |
+| **15** | x | x | x | x |
 
 `distmeter [on]` Choice on/off for all distance measurements to be in 0=millimeters or 1=meters.
 
