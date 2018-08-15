@@ -8,11 +8,15 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 5. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need all the bandwidth.
 6. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download.
 7. Open the ZIP archive and move the whole `dp.kinect2` folder into your `home directory -> Max/Max7 -> Packages` folder.
-8. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
-9. To use (optional) speech recognition...  
+8. Open a command prompt.  
+Type `md "%localappdata%\Dale Phurrough"` and press enter. You may get an error that it already exists. This is ok.  
+Type `md "%localappdata%\Dale Phurrough\dp.kinect2"` and press enter. You may get an error that it already exists. This is ok.  
+This step is a temporary workaround for [issue 45](https://github.com/diablodale/dp.kinect2/issues/45).
+9. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
+10. To use (optional) speech recognition...  
 Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
 Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=43662) for your needed languages. (Microsoft already installed English.)
-10. Next, you must register dp.kinect2.
+11. Next, you must register dp.kinect2.
 
 ### Register dp.kinect2 #
 1. Open the dp.kinect2 help patch.
