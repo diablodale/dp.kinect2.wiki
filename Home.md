@@ -7,11 +7,16 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 4. Install Microsoft Visual C++ 2015 Redistributable Update 3 from [primary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) or [secondary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) links. Be sure to install the 32 or 64-bit version (or both) to match your Max platform version.
 5. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need all the bandwidth.
 6. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download.
-7. Open the ZIP archive and move the whole `dp.kinect2` folder into your `home directory -> Max/Max7 -> Packages` folder.
-8. Open a command prompt.  
-Type `md "%localappdata%\Dale Phurrough"` and press enter. You may get an error that it already exists. This is ok.  
-Type `md "%localappdata%\Dale Phurrough\dp.kinect2"` and press enter. You may get an error that it already exists. This is ok.  
-This step is a temporary workaround for [issue 45](https://github.com/diablodale/dp.kinect2/issues/45).
+7. Open the ZIP archive and move the whole `dp.kinect2` folder into your packages folder. The default Max packages folders are
+   * Max 6: `home directory -> Max/Max -> Packages` folder
+   * Max 7: `home directory -> Max/Max7 -> Packages` folder
+   * Max 8: `home directory -> Max/Max8 -> Packages` folder
+8. This step is an (optional) temporary workaround for [issue 45](https://github.com/diablodale/dp.kinect2/issues/45).  
+   Open a command prompt and type the following two commands. You may get an error that they already exist. This is ok.
+   ```
+   md "%localappdata%\Dale Phurrough"
+   md "%localappdata%\Dale Phurrough\dp.kinect2"
+   ```
 9. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
 10. To use (optional) speech recognition...  
 Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
