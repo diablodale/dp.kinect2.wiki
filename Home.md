@@ -29,7 +29,7 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 ![2 Steps to Trial](https://cloud.githubusercontent.com/assets/679350/16835429/00e76cb6-49b9-11e6-942d-9a06a98ed2e2.png)
 3. When you [purchase a license](http://hidale.com/shop/dp-kinect2/) for dp.kinect2, you will receive several emails. Please check your inbox and spam folder. _**Please read**_ these emails. They have important instructions and you must follow them to successfully download and register your license(s).
 4. After you follow those email instructions, you will have your registration name and a ZIP archive of all your registration key(s). Your registration keys (.dpreg files) are inside this ZIP file. You will need to [decompress the ZIP file](https://answers.stanford.edu/solution/how-do-i-zip-and-unzip-files-and-folders-do-i-need-winzip-or-stuffit).
-5. Please use the same register tab in the help patch. Please type your registration name in the field beside the _register_ button.
+5. Please use the same register tab in the help patch. Please type your registration name in the field beside the _register_ button. _**Your registration name is not your email address**_
 6. Click this register button and use the dialog box that appears to select your registration key (.dpreg file).
 
 ### Major Features #
