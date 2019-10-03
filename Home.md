@@ -1,7 +1,7 @@
 dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup guide, and reference documentation.
 
 ### Setup Guide #
-1. Verify [Microsoft's hardware and operating system requirements](https://dev.windows.com/en-us/kinect/hardware-setup). You will need the 64-bit version of Windows 8.1 or newer.
+1. Verify [Microsoft's hardware and operating system requirements](https://developer.microsoft.com/en-us/windows/kinect). You will need the 64-bit version of Windows 8.1 or newer.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
 3. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
 4. Install Microsoft Visual C++ 2015 Redistributable Update 3 from [primary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) or [secondary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) links. Be sure to install the 32 or 64-bit version (or both) to match your Max platform version.
