@@ -4,7 +4,7 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 1. Verify [Microsoft's hardware and operating system requirements](https://developer.microsoft.com/en-us/windows/kinect). You will need the 64-bit version of Windows 8.1 or newer.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
 3. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
-4. Install Microsoft Visual C++ 2015 Redistributable Update 3 from [primary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) or [secondary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) links. Be sure to install the 32 or 64-bit version (or both) to match your Max platform version.
+4. Install the most recent Microsoft Visual C++ 2015 Redistributable from [primary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) or [secondary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) links. Be sure to install the 32 or 64-bit version (or both) to match your Cycling74 Max platform version.
 5. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need all the bandwidth.
 6. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download.
 7. Open the ZIP archive and move the whole `dp.kinect2` folder into your packages folder. The default Max packages folders are
