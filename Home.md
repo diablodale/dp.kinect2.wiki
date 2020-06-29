@@ -118,7 +118,7 @@ Strongly recommended sources of additional learning and documentation include
     skeltodepth 150 100 2.4     <-- one column,row,depth depthmap coordinate triplet received from the outlet
     --or--
     skeltodepth -1.1 0.4 2.4 3.1 5.0 3.7   <-- multiple real-world x,y,z triplets sent to inlet
-    skeltodepth 150 100 2.4 350 28 3.7     <-- column,row,depth depthmap coordinate triplets received from outlet
+    skeltodepth 150 100 2.4 350 28 3.7     <-- column,row,depth depthmap coord triplets received from outlet
 
 `skeltocolor` takes any number of real-world points (triplet of: x,y,z) and transforms them into colormap column, row coordinate pairs. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
 
