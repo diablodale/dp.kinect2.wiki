@@ -11,17 +11,11 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
    * Max 6: `home directory -> Max/Max -> Packages` folder
    * Max 7: `home directory -> Max/Max7 -> Packages` folder
    * Max 8: `home directory -> Max/Max8 -> Packages` folder
-8. This step is an (optional) temporary workaround for [issue 45](https://github.com/diablodale/dp.kinect2/issues/45).  
-   Open a command prompt and type the following two commands. You may get an error that they already exist. This is ok.
-   ```
-   md "%localappdata%\Dale Phurrough"
-   md "%localappdata%\Dale Phurrough\dp.kinect2"
-   ```
-9. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
-10. To use (optional) speech recognition...  
+8. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
+9. To use (optional) speech recognition...  
 Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
 Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=43662) for your needed languages. (Microsoft already installed English.)
-11. Next, you must register dp.kinect2.
+10. Next, you must register dp.kinect2.
 
 ### Register dp.kinect2 #
 1. Open the dp.kinect2 help patch.
@@ -50,10 +44,11 @@ Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en
 dp.kinect2 terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/.
 
 ### Recent Changes #
+v1.2.20200629 [coordinate transform messages](Changelog-~-What's-New%3F), performance optimizations, minor fixes  
 v1.1.20170110 provide more helpful error messages for problems during registration  
 v1.1.20160922 fix issue [#28](https://github.com/diablodale/dp.kinect2/issues/28) (setting @facesuausmooth before starting Kinect causes crash)  
-v1.1.20160705 production release with [new features and changes](https://github.com/diablodale/dp.kinect2/wiki/v1.1-What's-New%3F)  
-v1.0.1 production release, no longer beta  
+v1.1.20160705 feature update
+v1.0.1 production release
 
 ### Compatibility with dp.kinect #
 The output of the external is nearly compatible with dp.kinect and benefits from the new v2 sensor's higher resolution. Still, there are some known differences:
