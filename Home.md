@@ -96,12 +96,39 @@ Strongly recommended sources of additional learning and documentation include
     getusbidlist      <-- sent to the inlet
     usbidlist defaultkinectid      <-- received from the dumpout outlet
 
-`pixeltoskel` Takes a series of three numbers representing a depth pixel (x column, y row, z depth value) from a depthmap and transforms it into real world (skeleton space) x, y, z coordinates. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
+`depthtoskel` (deprecated `pixeltoskel`) takes any number of depth pixels (triplet of: x column, y row, z depth value) and transforms them into real-world x,y,z coordinate triplets. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
 
-    pixeltoskel 110 85 2.4    <-- sent to the inlet
-    pixeltoskel -0.42012 0.294084 2.4    <-- received from the outlet
+    depthtoskel 110 85 2.4               <-- one depthmap triplet sent to the inlet
+    depthtoskel -0.42012 0.294084 2.4    <-- one x,y,z real-world coordinate triplet received from the outlet
+    --or--
+    depthtoskel 110 85 2.4 380 250 1.5                  <-- two or more depthmap triplets sent to the inlet
+    depthtoskel -0.42012 0.294084 2.4 1.312 -0.54 1.5   <-- two or more x,y,z coordinate triplets received from the outlet
 
-This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
+`depthtocolor` takes any number of depth pixels (triplet of: x column, y row, z depth value) from a depthmap and transforms them into color image column, row coordinate pairs. The behavior of this message is affected by the values of `@distmeter, @flipx, and @align`. An example:
+
+    depthtocolor 110 85 2.4    <-- one depthmap triplet sent to the inlet
+    depthtocolor 850 105       <-- one column,row colormap coordinate pair received from the outlet
+    --or--
+    depthtocolor 110 85 2.4 380 250 1.5    <-- two or more depthmap triplets sent to the inlet
+    depthtocolor 850 105 1450 650          <-- two or more column,row colormap coordinate pairs received from the outlet
+
+`skeltodepth` takes any number of real-world points (triplet of: x,y,z) and transforms them into depthmap column, row, depth coordinate triplets. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
+
+    skeltodepth -1.1 0.4 2.4    <-- one real-world x,y,z triplet sent to the inlet
+    skeltodepth 150 100 2.4     <-- one column,row,depth depthmap coordinate triplet received from the outlet
+    --or--
+    skeltodepth -1.1 0.4 2.4 3.1 5.0 3.7    <-- two or more real-world x,y,z triplets sent to the inlet
+    skeltodepth 150 100 2.4 350 28 3.7      <-- two or more column,row,depth depthmap coordinate triplets received from the outlet
+
+`skeltocolor` takes any number of real-world points (triplet of: x,y,z) and transforms them into colormap column, row coordinate pairs. The behavior of this message is affected by the values of `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. An example:
+
+    skeltocolor -1.1 0.4 2.4    <-- one real-world x,y,z triplet sent to the inlet
+    skeltocolor 850 105         <-- one column,row colormap coordinate pair received from the outlet
+    --or--
+    skeltocolor -1.1 0.4 2.4 3.1 5.0 3.7    <-- two or more real-world x,y,z triplets sent to the inlet
+    skeltocolor 850 105 1450 650            <-- two or more column,row colormap coordinate pairs received from the outlet
+
+`getattributes, summary, getstate, ... ` This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
 ### Special Dumpout Messages #
 With the Kinect v1 and dp.kinect, some messages were automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max. In dp.kinect2, those messages `newkinect` and `lostkinect` are not implemented due to unreliability in the Microsoft APIs for detecting plugged/unplugged sensors.
