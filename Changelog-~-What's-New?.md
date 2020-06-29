@@ -10,7 +10,7 @@ The majority of functional changes are related to coordinate transforms
 ### Feature Changes
 
 * `pixeltoskel` will always return 3 floats. dp.kinect2 v1.1 and earlier returned
-  longs if depthmap `@type=long`
+  longs if depthmap `@type long`
 * New `depthtoskel` replaces the ambiguously named `pixeltoskel`. I recommend
   using `depthtoskel` for clarity. They function the same. Both are supported.
 * New transforms `depthtocolor`, `skeltocolor`, `skeltodepth`. Use them similar to
@@ -27,14 +27,14 @@ The majority of functional changes are related to coordinate transforms
   `skeldepth userid jointname x y depth confidence` messages
 * New attribute `@skelcolor` that enables output of
   `skelcolor userid jointname x y confidence` messages
-* New default filtering of colormap when downscaling with `@align=1` to remove
+* New default filtering of colormap when downscaling with `@align 1` to remove
   double images along edges of objects. Double images are due to the depth and
   color cameras not being in the exact same location. Therefore, edges of seen
   objects are not identically seen by both cameras and often pixels are
   obstructed. This obstruction sometimes causes double images when not filtered
   by this new feature or `@depthonlyplayers`. The new attribute
   `@depthvis` defaults to a reasonable value of 50mm to identify obstructed
-  pixels and removes them in common situations. Set `@depthvis=0` to restore
+  pixels and removes them in common situations. Set `@depthvis 0` to restore
   the old behavior.
 
 ### Performance Optimizations
@@ -76,7 +76,7 @@ The majority of functional changes are related to coordinate transforms
   space. See `@anim` or connect a jit.anim.node to the inlet of dp.kinect2.
 * Transformation attributes for all dp.kinect2 data like
   `@position, @scale, @quat,@rotatexyz, and @rotate`
-* You can now combine `@rotatemethod=gravity` with transformation attributes and
+* You can now combine gravity rotation `@rotatemethod 2` with transformation attributes and
   jit.anim.node support.
 * Reduced jitter for face tracking, hand tracking, and joints.
 * Face models can now be output as matrices. See `@face3dmodel`.
