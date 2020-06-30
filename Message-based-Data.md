@@ -55,17 +55,11 @@ Examples:
     /user/2 42.1323 -100.8237 1984.348 0      user 2 42.1323 -100.8237 1984.348 0
 
 ### Skeleton Joints #
-Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx (the Kinect v1 documentation is better than v2's).
+Skeleton joint data is generated when `@skeleton`, `@skeldepth`, or `@skelcolor` are enabled. This data is affected by the other attributes `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`. More info about joint positions is available at <https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn799273(v=ieb.10)> and <https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/jj131025(v=ieb.10)#skeleton-position-and-tracking-state> (the Kinect v1 documentation is better than v2).
 
-The Microsoft default behavior for skeleton joint tracking will select the six most engaged users in the field of view. This behavior is consistent (not random), but not driven by specific criteria. At this time, you can not manually select users for skeletal tracking using dp.kinect2.
+The Microsoft default behavior for skeleton joint tracking will select the six most engaged users in the field of view. This behavior is consistent (not random), yet at the same time not driven by specific criteria. You can not manually select users for skeletal tracking.
 
-The optional orientation data can be output in four formats/coordinate spaces as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
-
-The orientation data is output in your choice of a quaternion (4 floats) or 4x4 rotation matrix (16 floats). If you were to look at the 3x3 rotation matrix within the 4x4, the first three are the direction of the joint's +X axis given as a 3-vector in the chosen coordinate space, the second three are the +Y axis direction, and the third three are the +Z axis direction.
-
-The coordinate space for the orientation data is in your choice of the absolute world coordinate space or in a hierarchical rotation coordinate space. This is different than OpenNI (which jit.openni uses) where rotations are relative to a T pose.
-
-Details on the orientation data can bev found at https://msdn.microsoft.com/en-us/library/dn799273.aspx#ID4ETB and http://msdn.microsoft.com/en-us/library/hh973073.aspx (the Kinect v1 documentation is better than v2's).
+#### Skeleton Space Joints #
 
 The format of the native OSC message `@skeletonformat=0` with no orientation data:
 
@@ -103,6 +97,67 @@ Example native OSC output `@skeletonformat=0 @distmeter=1` for a joint:
 Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a joint + orientation data:
 
     /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
+
+#### Skeleton Space Real-world Orientation #
+
+The orientation of real-world coordinates can be optionally enabled with `@skeleton 2`. It is output in four formats as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
+
+This orientation data is output in your choice of a quaternion (4 floats) or 4x4 rotation matrix (16 floats). If you were to look at the 3x3 rotation matrix within the 4x4, the first three are the direction of the joint's +X axis given as a 3-vector in the chosen coordinate space, the second three are the +Y axis direction, and the third three are the +Z axis direction.
+
+The coordinate space for the orientation data is in your choice of the absolute world coordinate space or in a hierarchical rotation coordinate space. This is different than OpenNI (which jit.openni uses) where rotations are relative to a T pose.
+
+Details on the orientation data can be found at <https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn799273(v=ieb.10)#joint-normals> and <https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh973073(v=ieb.10)> (the Kinect v1 documentation is better than v2).
+
+#### Color Space Joints #
+
+You control the format of the message data with `@skeletonformat` as described already above. Color-space joint messages do not provide depth or orientation.
+
+```sh
+# @skeletonformat 0
+/skelcolor/userid/jointname column row confidence
+
+# @skeletonformat 1
+skelcolor userid jointname column row confidence
+```
+
+* `userid`, `jointname`, and `confidence` are the same as written above in skeleton space
+* `column, row` are long integers that represent the column and row in the colormap image
+
+Example Output
+
+```sh
+# @skeletonformat 0
+/skelcolor/2/r_shoulder 975 758 0.5
+
+# @skeletonformat 1
+skelcolor 2 r_shoulder 975 758 0.5
+```
+
+#### Depth Space Joints #
+
+You control the format of the message data with `@skeletonformat` as described already above. Depth-space joint messages do not provide orientation.
+
+```sh
+# @skeletonformat 0
+/skeldepth/userid/jointname column row depth confidence
+
+# @skeletonformat 1
+skeldepth userid jointname column row depth confidence
+```
+
+* `userid`, `jointname`, and `confidence` are the same as written above in skeleton space
+* `column, row` are long integers that represent the column and row in the depthmap image
+* `depth` is the depth at that column, row pixel
+
+Example Output
+
+```sh
+# @skeletonformat 0 @distmeter 0
+/skeldepth/2/r_shoulder 105 342 3712 0.5
+
+# @skeletonformat 1 @distmeter 1
+skeldepth 2 r_shoulder 105 342 3.712 0.5 
+```
 
 ### Body Properties # 
 `@bodyprop=1` will enable output of body properties: restricted, handstate, and lean. These properties provide information about the appearance or state of a tracked body and the confidence of that result. The results and confidence may vary. You may need to filter or smooth them. Note, `@flipx` does not affect the lean values. Max route friendly @skeletonformat=1 is also supported.
