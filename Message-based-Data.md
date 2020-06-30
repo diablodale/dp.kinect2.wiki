@@ -59,58 +59,79 @@ Skeleton joint data is generated when `@skeleton`, `@skeldepth`, or `@skelcolor`
 
 The Microsoft default behavior for skeleton joint tracking will select the six most engaged users in the field of view. This behavior is consistent (not random), yet at the same time not driven by specific criteria. You can not manually select users for skeletal tracking.
 
+Your choice for the basic message format is controlled with `@skeletonformat`. You can choose between
+
+* `@skeletonformat 0` OSC: this format may be helpful when sending raw Kinect data to heterogeneous network devices
+* `@skeletonformat 1` Max-native (route): usually better when transforming Kinect data within Cycling74 Max.
+
 #### Skeleton Space Joints #
 
-The format of the native OSC message `@skeletonformat=0` with no orientation data:
+Orientation format choice is controlled with `@orientformat` and described in its own section below.
 
-    /skel/userid/jointname x y z confidence
+```sh
+# OSC:                            @skeleton 1
+/skel/userid/jointname x y z confidence
 
-The format of the native OSC message `@skeletonformat=0` with orientation data `@orientformat=0`:
+# OSC + orientation:              @skeleton 2
+/skel/userid/jointname x y z confidence qx qy qz qw
 
-    /skel/userid/jointname x y z confidence qx qy qz qw
+# Max native/route:               @skeleton 1 @skeletonformat 1
+skel userid jointname x y z confidence
 
-The format of the native OSC message `@skeletonformat=0` with orientation data `@orientformat=2`:
+# Max native/route + orientation: @skeleton 2 @skeletonformat 1
+skel userid jointname x y z confidence qx qy qz qw
+```
 
-    /skel/userid/jointname x y z confidence m11 m12 m13 m14 m21 m22 m23 m24 m31 m32 m33 m34 m41 m42 m43 m44
-
-The format of the max route friendly message `@skeletonformat=1` with no orientation data:
-
-    skel userid jointname x y z confidence
-
-* `userid` is an int32 which represents a user id, the same user/player id as described in previous sections
+* `userid` is an integer which represents a user id, the same user/player id as described in previous sections
 * `jointname` is one of the strings listed below; these are the same joint names as used by jit.openni
-* `x, y, z` are float32 and their values are influenced by `@distmeter` and `@flipx`
+* `x, y, z` are floating point numbers and their values are influenced by `@distmeter, @flipx, @align, @position, @quat, @rotate, @rotatexyz, and @scale`
 * `confidence` is a floating point number representing the sensor's confidence in the data values. The confidence value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence. This confidence can be used to filter data by your patch or automatically with the [@posconfidence](Attributes#visual-adjustment) attribute.
 
 Supported `jointname` for all output formats are:
 
-    head    neck    torso    waist
-    l_shoulder    l_elbow    l_wrist    l_hand
-    r_shoulder    r_elbow    r_wrist    r_hand
-    l_hip    l_knee    l_ankle    l_foot
-    r_hip    r_knee    r_ankle    r_foot
+    head        neck     torso    waist
+    l_shoulder  l_elbow  l_wrist  l_hand
+    r_shoulder  r_elbow  r_wrist  r_hand
+    l_hip       l_knee   l_ankle  l_foot
+    r_hip       r_knee   r_ankle  r_foot
 
-Example native OSC output `@skeletonformat=0 @distmeter=1` for a joint:
+Examples
 
-    /skel/2/r_shoulder -1.204 2.053 3.712 0.5
+```sh
+# OSC:                            @skeleton 1 @distmeter 1
+/skel/2/r_shoulder -1.204 2.053 3.712 0.5
 
-Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a joint + orientation data:
+# OSC + orientation:              @skeleton 2 @distmeter 1
+/skel/2/r_shoulder -1.204 2.053 3.712 0.5 0.586775 0.469815 0.567755 -0.335593
 
-    /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
+# Max native/route:               @skeleton 1 @distmeter 1 @skeletonformat 1
+skel 2 r_shoulder -1.204 2.053 3.712 0.5
+
+# Max native/route + orientation: @skeleton 2 @distmeter 1 @skeletonformat 1
+skel 2 r_shoulder -1.204 2.053 3.712 0.5 0.586775 0.469815 0.567755 -0.335593
+```
 
 #### Skeleton Space Real-world Orientation #
 
-The orientation of real-world coordinates can be optionally enabled with `@skeleton 2`. It is output in four formats as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
+The orientation of real-world coordinates can be optionally enabled with `@skeleton 2`. It is output in your choice of four formats using `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
+
+```sh
+# Max native + quaternion orientation: @skeleton 2 @skeletonformat 1 @orientformat 0
+skel userid jointname x y z confidence qx qy qz qw
+
+# Max native + quaternion orientation: @skeleton 2 @skeletonformat 1 @orientformat 2
+skel userid jointname x y z confidence m11 m12 m13 m14 m21 m22 m23 m24 m31 m32 m33 m34 m41 m42 m43 m44
+```
 
 This orientation data is output in your choice of a quaternion (4 floats) or 4x4 rotation matrix (16 floats). If you were to look at the 3x3 rotation matrix within the 4x4, the first three are the direction of the joint's +X axis given as a 3-vector in the chosen coordinate space, the second three are the +Y axis direction, and the third three are the +Z axis direction.
 
-The coordinate space for the orientation data is in your choice of the absolute world coordinate space or in a hierarchical rotation coordinate space. This is different than OpenNI (which jit.openni uses) where rotations are relative to a T pose.
+In addition, the coordinate space for this orientation data is in your choice of *absolute* world coordinate space or in a *hierarchical* rotation coordinate space. This is different than OpenNI (which jit.openni uses) where rotations are relative to a T pose.
 
 Details on the orientation data can be found at <https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn799273(v=ieb.10)#joint-normals> and <https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh973073(v=ieb.10)> (the Kinect v1 documentation is better than v2).
 
 #### Color Space Joints #
 
-You control the format of the message data with `@skeletonformat` as described already above. Color-space joint messages do not provide depth or orientation.
+Color space joint messages do not provide depth or orientation.
 
 ```sh
 # @skeletonformat 0
@@ -123,7 +144,7 @@ skelcolor userid jointname column row confidence
 * `userid`, `jointname`, and `confidence` are the same as written above in skeleton space
 * `column, row` are long integers that represent the column and row in the colormap image
 
-Example Output
+Examples
 
 ```sh
 # @skeletonformat 0
@@ -135,7 +156,7 @@ skelcolor 2 r_shoulder 975 758 0.5
 
 #### Depth Space Joints #
 
-You control the format of the message data with `@skeletonformat` as described already above. Depth-space joint messages do not provide orientation.
+Depth space joint messages do not provide orientation.
 
 ```sh
 # @skeletonformat 0
@@ -149,7 +170,7 @@ skeldepth userid jointname column row depth confidence
 * `column, row` are long integers that represent the column and row in the depthmap image
 * `depth` is the depth at that column, row pixel
 
-Example Output
+Examples
 
 ```sh
 # @skeletonformat 0 @distmeter 0
