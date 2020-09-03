@@ -45,7 +45,7 @@ Below are the attributes related to face tracking. Please also reference the [fa
 * [Animation Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapeanimations.aspx)
 * [Shape Units for Kinect v2](http://msdn.microsoft.com/en-us/library/microsoft.kinect.face.faceshapedeformations.aspx)
 
-`facesuausmooth [0. 0. 0. 0. 0.]` are five floats representing a holt double smoothing algorithm. This is the same smoothing algorithm that is applied to the joints with `@smoothing`. The default is no AU smoothing `0.0 0.0 0.0 0.0 0.0`. The [five floating point parameters are listed in order by MSDN](http://msdn.microsoft.com/en-us/library/jj131024.aspx).
+`facesuausmooth [0. 0. 0. 0. 0.]` are five floats representing a [holt double smoothing algorithm](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855623(v=ieb.10)). This is the same smoothing algorithm that is applied to the joints with `@smoothing`. The default is no AU smoothing `0.0 0.0 0.0 0.0 0.0`.
 
 `face3dmodel [0]` Enables output of a detailed 3D model of the face in local face coordinate space. Microsoft provides [little documentation](https://msdn.microsoft.com/en-us/library/dn785525.aspx) on this model. It does create a very detailed face when the mesh is drawn. This mesh is not the same as the simpler Candide-3 face model available with the Kinect v1 sensor. There are several formats in which this model can be provided to your patch. Examples of these formats are [described in this face tracking section](Message-based-Data#face-tracking).
 * 0 = Disabled.
@@ -225,4 +225,4 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `skeletonformat [OSC]` Choice for the format of messages output on the 5th outlet where 0=OSC and 1=max route friendly.
 
-`smoothing [0.5 0.5 0.5 0.05 0.04]` Five floats representing your choice of smoothing for skeleton data. The default is tuned for gesture recognition in games (some smoothing, little latency, and only filters out small jitters). These values **may not** be best for your needs. Please [read the detail Microsoft provides](http://msdn.microsoft.com/en-us/library/jj131024) which includes other suggested values for specific scenarios.
+`smoothing [0.5 0.5 0.5 0.05 0.04]` Five floats representing your choice of smoothing for skeleton data. The default is tuned for gesture recognition in games (some smoothing, little latency, and only filters out small jitters). These values **may not** be best for your needs. Please [read the detail Microsoft provides](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855623(v=ieb.10)) which includes other suggested values for specific scenarios and the [whitepaper on data smoothing](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/jj131429(v=ieb.10)).
