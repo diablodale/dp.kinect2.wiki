@@ -1,21 +1,27 @@
 dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup guide, and reference documentation.
 
+### Hardware Requirements #
+
+* [Cycling74 Max requirements](https://cycling74.com/products/max)
+* [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn782036(v=ieb.10)#recommended-hardware-configuration) plus you need the 64-bit version of Windows 8.1 or newer.
+* [Microsoft Kinect Configuration Verifier](https://developer.microsoft.com/en-us/windows/kinect/) tool can check your hardware, current drivers, and other issues
+
 ### Setup Guide #
-1. Verify [Microsoft's hardware and operating system requirements](https://developer.microsoft.com/en-us/windows/kinect). You will need the 64-bit version of Windows 8.1 or newer.
-2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
-3. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
-4. Install the most recent Microsoft Visual C++ 2015 Redistributable from [primary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) or [secondary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) links. Be sure to install the 32 or 64-bit version (or both) to match your Cycling74 Max platform version.
-5. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need all the bandwidth.
-6. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download.
-7. Open the ZIP archive and move the whole `dp.kinect2` folder into your packages folder. The default Max packages folders are
+
+1. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer.
+2. Install [Kinect v2.x Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=44559).
+3. Install the most recent Microsoft Visual C++ 2015 Redistributable from [primary](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) or [secondary](https://www.microsoft.com/en-us/download/details.aspx?id=53587) links. Be sure to install the 32 or 64-bit version (or both) to match your Cycling74 Max platform version.
+4. Plug your Kinect for Windows v2 sensor into a USB 3.0 port. Please do not plug any other USB devices into the same USB 3.0 controller because the Microsoft Kinect v2 drivers need all the bandwidth.
+5. Download dp.kinect2 from http://hidale.com/shop/dp-kinect2/#download.
+6. Open the ZIP archive and move the whole `dp.kinect2` folder into your packages folder. The default Max packages folders are
    * Max 6: `home directory -> Max/Max -> Packages` folder
    * Max 7: `home directory -> Max/Max7 -> Packages` folder
    * Max 8: `home directory -> Max/Max8 -> Packages` folder
-8. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
-9. To use (optional) speech recognition...  
+7. To use (optional) face tracking, download the [face model ZIP file](http://hidale.com/shop/dp-kinect2/#download) and follow the instructions found in the `dp.kinect2\support` folder.
+8. To use (optional) speech recognition...  
 Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
 Install the [Kinect for Windows 2.0 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=43662) for your needed languages. (Microsoft already installed English.)
-10. Next, you must register dp.kinect2.
+9. Next, you must register dp.kinect2.
 
 ### Register dp.kinect2 #
 1. Open the dp.kinect2 help patch.
