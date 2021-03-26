@@ -3,8 +3,9 @@ dp.kinect2 exposes the functionality of the Microsoft Kinect for Windows v2 sens
 ### Hardware Requirements #
 
 * [Cycling74 Max requirements](https://cycling74.com/products/max)
-* [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn782036(v=ieb.10)#recommended-hardware-configuration) plus you need the 64-bit version of Windows 8.1 or newer.
+* [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect/dn782036(v=ieb.10)#recommended-hardware-configuration)
 * [Microsoft Kinect Configuration Verifier](https://developer.microsoft.com/en-us/windows/kinect/) tool can check your hardware, current drivers, and other issues
+* Windows 8.1 or newer (64-bit)
 
 ### Setup Guide #
 
